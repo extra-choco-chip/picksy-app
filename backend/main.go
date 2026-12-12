@@ -103,7 +103,15 @@ func routes(read catalogueReader, web string) http.Handler {
 func main() {
 	web := flag.String("web", "", "optional Vite build directory")
 	initDB := flag.Bool("init-db", false, "create tables and seed sample data, then exit")
+	feed := flag.String("import-csv", "", "retailer observation CSV")
+	mapping := flag.String("mapping", "", "reviewed SKU mapping CSV")
+	retailer := flag.String("retailer", "", "exact retailer name")
+	commit := flag.Bool("commit", false, "persist the validated import")
 	flag.Parse()
+	importing := *feed != "" || *mapping != "" || *retailer != "" || *commit
+	if importing && (*feed == "" || *mapping == "" || *retailer == "" || *initDB || *web != "" || os.Getenv("PICKSY_DATABASE_URL") == "") {
+		log.Fatal("set PICKSY_DATABASE_URL and use -import-csv, -mapping and -retailer together without -init-db or -web")
+	}
 	if *web != "" {
 		if _, err := os.Stat(filepath.Join(*web, "index.html")); err != nil {
 			log.Fatal(err)
@@ -117,6 +125,12 @@ func main() {
 		}
 		defer db.Close()
 		db.SetMaxOpenConns(8)
+		if importing {
+			if err := importCSV(db, *retailer, *mapping, *feed, *commit); err != nil {
+				log.Fatal(err)
+			}
+			return
+		}
 		if *initDB {
 			c, err := loadCatalogue()
 			if err != nil {
