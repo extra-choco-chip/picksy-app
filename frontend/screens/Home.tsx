@@ -1,3 +1,4 @@
+import { recommend } from "../intent";
 import React from "react";
 import { Sparkles, ArrowRight, Bell } from "lucide-react";
 import { products, search } from "../data";
@@ -40,15 +41,10 @@ export function Home({
   ];
   const picks =
     chip === "For you"
-      ? [...products].sort(
-          (a, b) =>
-            Number(b.offers.some((o) => o.store === shopper.store)) -
-            Number(a.offers.some((o) => o.store === shopper.store)),
-        )
-      : search(chip, {}, shopper.mode, shopper.weights)
-          .map((hit) => hit.p)
-          .sort((a, b) => a.id - b.id);
-
+      ? recommend(products, shopper)
+      : search(chip, {}, shopper.mode, shopper.weights).sort(
+          (a, b) => a.p.id - b.p.id,
+        );
   return (
     <>
       <div className="welcome row">
@@ -92,16 +88,22 @@ export function Home({
       {!picks.length && <p>No styles available right now.</p>}
       <Grid
         {...actions}
-        items={picks.slice(0, limit).map((p) => ({
+        items={picks.slice(0, limit).map(({ p, offer, reason }) => ({
           p,
+          offer,
+          reason,
           label:
-            p.id === 0
-              ? "Price drop"
-              : p.id === 2
-                ? "Under ₹999"
-                : p.id === 3
-                  ? "Good time to buy"
-                  : "",
+            chip === "For you" &&
+            shopper.size &&
+            !offer.sizes.includes(shopper.size)
+              ? "Other sizes"
+              : p.id === 0
+                ? "Price drop"
+                : p.id === 2
+                  ? "Under ₹999"
+                  : p.id === 3
+                    ? "Good time to buy"
+                    : "",
         }))}
       />
       {picks.length > limit && (

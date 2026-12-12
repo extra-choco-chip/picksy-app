@@ -1,3 +1,5 @@
+import { interpret } from "./intent.ts";
+export { queryLimit } from "./intent.ts";
 export const stores = [
   "Myntra",
   "AJIO",
@@ -293,73 +295,34 @@ export const fields = [
   "style",
   "material",
 ] as const;
-export function queryLimit(query: string) {
-  return +(
-    query
-      .replaceAll(",", "")
-      .match(/(?:under|below|upto|up to|₹)\s*₹?\s*(\d+)/i)?.[1] || Infinity
-  );
+// Keep the query vocabulary stable even when a product temporarily sells out.
+const vocabulary = products.slice();
+export function parseQuery(query: string) {
+  return interpret(query, vocabulary);
 }
 export function search(query: string, f: Filters, mode: string, w: number[]) {
-  const q = query
-    .toLowerCase()
-    .replaceAll(",", "")
-    .replace(/[-]/g, " ")
-    .replace(/\bdress\b/g, "dresses")
-    .replace(/\bpants?\b/g, "trousers")
-    .replace(/\bcream\b/g, "ivory");
-  const max = Math.min(+f.budget || Infinity, queryLimit(q));
-  const words = q
-    .split(/\s+/)
-    .filter((x) =>
-      [
-        "square",
-        "neck",
-        "fitted",
-        "wide",
-        "leg",
-        "bow",
-        "striped",
-        "mini",
-        "floral",
-        "midi",
-        "oversized",
-        "lace",
-        "straight",
-        "linen",
-        "embroidered",
-      ].includes(x),
-    );
-  const needs = fields.map(
-    (key) =>
-      [
-        key,
-        products.find((p) =>
-          q.includes(p[key].toLowerCase().replace(/es$|s$/, "")),
-        )?.[key],
-      ] as const,
-  );
+  const intent = parseQuery(query);
+  if (intent.store && f.retailer && intent.store !== f.retailer) return [];
+  const retailer = f.retailer || intent.store;
+  if (intent.size && f.size && intent.size !== f.size) return [];
+  const size = f.size || intent.size;
+  const max = Math.min(+f.budget || Infinity, intent.limit);
   return products
     .flatMap((p) => {
       if (
         fields.some((key) => f[key] && p[key] !== f[key]) ||
         p.rating < +f.rating ||
-        needs.some(([key, v]) => v && p[key] !== v)
+        !intent.accepts(p)
       )
         return [];
       const offer = p.offers.find(
         (o) =>
           o.cost <= max &&
-          (!f.size || o.sizes.includes(f.size)) &&
-          (!f.retailer || o.store === f.retailer),
+          (!size || o.sizes.includes(size)) &&
+          (!retailer || o.store === retailer),
       );
       if (!offer) return [];
-      const match = words.length
-        ? (100 *
-            words.filter((x) => (p.name + p.material).toLowerCase().includes(x))
-              .length) /
-          words.length
-        : 100;
+      const { match, reason } = intent.evaluate(p);
       const scores = [
         100 - offer.cost / 35,
         p.rating * 20,
@@ -375,6 +338,7 @@ export function search(query: string, f: Filters, mode: string, w: number[]) {
           p,
           offer,
           match,
+          reason,
           score: [weighted, -offer.cost, p.quality, p.rating, match, weighted][
             modes.indexOf(mode)
           ],
