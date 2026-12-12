@@ -77,6 +77,14 @@ func TestPostgresCatalogue(t *testing.T) {
 		t.Fatal("sold-out garment shifted identifiers")
 	}
 	exec(`INSERT INTO observations VALUES ($1,$2,899,ARRAY['M'])`, listing.ID, listing.ObservedAt.Add(4*time.Hour))
+	h, err := readHistory(ctx, tx, listing.ObservedAt.Add(5*time.Hour))
+	if err != nil {
+		t.Fatal(err)
+	}
+	points := h.Series[0]
+	if len(points) != 5 || points[1].Prices["XS"] != 799 || points[2].Prices["any"] != 1049 || len(points[3].Prices) != 0 || points[4].Prices["M"] != 899 {
+		t.Fatalf("history: %+v", points)
+	}
 	if got := load().Products[0]; got.ID != 0 || got.Offers[0].ID != listing.ID {
 		t.Fatal("restock changed identity")
 	}

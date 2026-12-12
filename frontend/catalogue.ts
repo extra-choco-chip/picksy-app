@@ -1,12 +1,13 @@
+import { validateHistory, type Timeline } from "./monitoring.ts";
 import type { Item } from "./data";
 
 type Listing = Item["offers"][number] & { id: string; observedAt: string };
 type Product = Omit<Item, "offers"> & { offers: Listing[] };
 
-export async function loadCatalogue(
+export async function loadSnapshot(
   expected: Item[],
   url = "/api/v1/catalogue",
-): Promise<Product[]> {
+) {
   const response = await fetch(url, { signal: AbortSignal.timeout(8000) });
   if (!response.ok) throw new Error("Catalogue request failed");
   const body = await response.json();
@@ -56,5 +57,14 @@ export async function loadCatalogue(
       last = o.cost;
     }
   }
-  return items;
+  const history: Timeline | undefined = body.history;
+  if (history) validateHistory(history);
+  return { items, history };
+}
+
+export async function loadCatalogue(
+  expected: Item[],
+  url?: string,
+): Promise<Product[]> {
+  return (await loadSnapshot(expected, url)).items;
 }

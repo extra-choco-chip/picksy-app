@@ -1,3 +1,4 @@
+import { Tracking } from "../Tracking";
 import { toggle } from "../useShopper";
 import React from "react";
 import { productById, money } from "../data";
@@ -24,6 +25,7 @@ export function Saved({
   run,
   simulate,
 }: Props) {
+  const tracking = React.useContext(Tracking);
   const { open } = actions;
   return (
     <>
@@ -118,15 +120,34 @@ export function Saved({
         )
       ) : (
         <>
-          <button
-            className="primary"
-            disabled={!shopper.notify}
-            onClick={simulate}
-          >
-            {shopper.notify
-              ? "Simulate next update"
-              : "Updates paused in profile"}
-          </button>
+          {tracking.history ? (
+            <>
+              <p>
+                {shopper.notify
+                  ? "Checks every minute while open and catches up on return."
+                  : "Updates paused in profile"}
+              </p>
+              <div className="row">
+                <small role="status">{tracking.status}</small>
+                <button className="pill" onClick={tracking.refresh}>
+                  Check now
+                </button>
+              </div>
+              {!shopper.updates.length && (
+                <p>No updates yet. Save a search or set an alert on a style.</p>
+              )}
+            </>
+          ) : (
+            <button
+              className="primary"
+              disabled={!shopper.notify}
+              onClick={simulate}
+            >
+              {shopper.notify
+                ? "Simulate next update"
+                : "Updates paused in profile"}
+            </button>
+          )}
           {shopper.updates.map((x, i) => (
             <p className="offer" key={i}>
               {x}

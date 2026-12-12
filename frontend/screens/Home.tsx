@@ -1,3 +1,4 @@
+import { Tracking } from "../Tracking";
 import { recommend } from "../intent";
 import React from "react";
 import { Sparkles, ArrowRight, Bell } from "lucide-react";
@@ -27,6 +28,7 @@ export function Home({
   run,
   updates,
 }: Props) {
+  const { history } = React.useContext(Tracking);
   const cats = [
     "For you",
     "Under ₹999",
@@ -97,13 +99,15 @@ export function Home({
             shopper.size &&
             !offer.sizes.includes(shopper.size)
               ? "Other sizes"
-              : p.id === 0
-                ? "Price drop"
-                : p.id === 2
-                  ? "Under ₹999"
-                  : p.id === 3
-                    ? "Good time to buy"
-                    : "",
+              : history
+                ? ""
+                : p.id === 0
+                  ? "Price drop"
+                  : p.id === 2
+                    ? "Under ₹999"
+                    : p.id === 3
+                      ? "Good time to buy"
+                      : "",
         }))}
       />
       {picks.length > limit && (
@@ -113,7 +117,7 @@ export function Home({
       )}
       <button className="back" onClick={updates}>
         <Bell />
-        {shopper.updates[0]}
+        {shopper.updates[0] ?? "View shopping updates"}
       </button>
     </>
   );

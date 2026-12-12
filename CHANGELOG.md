@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Track observed prices by size and catch up on price drops, restocks and new saved-search matches in the browser.
+
 - Interpret shopping preferences separately from size, retailer and budget constraints. Explain personalised picks.
 
 - Review candidate identities and expand recommendations to see shared design details.

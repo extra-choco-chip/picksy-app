@@ -41,3 +41,7 @@ go run . -web ../frontend/dist
 Open http://localhost:8080 to use the Go-backed storefront. Inspect http://localhost:8080/api/v1/catalogue for the raw response. Omit the web flag for API-only mode. The standalone Vite demo continues to use bundled data.
 
 The fixture is a snapshot. Run the frontend tests when editing either source to catch drift. For persistent storage see [PostgreSQL setup](postgresql.md). With PICKSY_DATABASE_URL set, each request reads the latest observations. Database failures return HTTP 503. Products with no available sizes are omitted, so the array may be empty. The source remains mock.
+
+## Optional history
+
+PostgreSQL responses include `history.asOf` in UTC and `history.series` keyed by product ID, including sold-out products. Each series contains ascending points like `{"at":"2026-12-12T06:10:00Z","prices":{"any":849,"M":849}}`. Each price is the lowest available INR offer for that size. Missing sizes are unavailable. The API returns 90 days of observations plus one earlier baseline per product where available. Current offers and history share a database snapshot. See [monitoring](price-monitoring.md).

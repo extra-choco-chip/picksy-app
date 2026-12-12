@@ -18,6 +18,7 @@ import (
 var assets embed.FS
 
 type Catalogue struct {
+	History  *History  `json:"history,omitempty"`
 	Currency string    `json:"currency"`
 	Source   string    `json:"source"`
 	Products []Product `json:"products"`
@@ -90,6 +91,7 @@ func routes(read catalogueReader, web string) http.Handler {
 			return
 		}
 		w.Header().Set("Content-Type", "application/json")
+		w.Header().Set("Cache-Control", "no-store")
 		if err := json.NewEncoder(w).Encode(c); err != nil {
 			log.Print(err)
 		}
@@ -142,7 +144,7 @@ func main() {
 			log.Print("Sample catalogue initialized")
 			return
 		}
-		read = func(ctx context.Context) (Catalogue, error) { return readCatalogue(ctx, db) }
+		read = func(ctx context.Context) (Catalogue, error) { return monitoredCatalogue(ctx, db) }
 	} else {
 		if *initDB {
 			log.Fatal("set PICKSY_DATABASE_URL before initializing")

@@ -48,7 +48,7 @@ ORDER BY observed_at DESC;
 ROLLBACK;
 ```
 
-An empty size array means sold out. Each listing has one price shared by all available sizes. The chart in the prototype still uses simulated history.
+An empty size array means sold out. Each listing has one price shared by all available sizes. The API build uses [recorded history](price-monitoring.md) when connected to PostgreSQL.
 
 ## Tests
 
