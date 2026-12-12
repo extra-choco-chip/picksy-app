@@ -36,13 +36,14 @@ npm run check
 npm run build
 ```
 
-Start with [catalogue and ranking](frontend/data.ts), [screens and state](frontend/main.tsx) or [cards and price history](frontend/Cards.tsx).
+Start with [catalogue and ranking](frontend/data.ts), [shopping screens](frontend/screens), [shopper preferences](frontend/useShopper.ts) or [cards and price history](frontend/Cards.tsx).
 
 ## Build journal
 
 - [First prototype and engineering decisions](docs/devlogs/001-first-prototype.md)
 - [Size-specific price guidance](docs/devlogs/002-size-pricing.md)
 - [Mobile search filters](docs/devlogs/003-mobile-filters.md)
+- [Separating the shopping screens](docs/devlogs/004-shopping-screens.md)
 - [Roadmap](docs/roadmap.md)
 - [Release history](CHANGELOG.md)
 - [Devlog template](docs/devlogs/template.md)
