@@ -1,2 +1,48 @@
-# picksy-app
-a fashion purchase intelligence platform for smarter shopping in India
+# Picksy
+
+**Find your style. Buy at the right time.**
+
+Picksy helps shoppers in India compare the same garment across stores and decide whether to buy now or wait.
+
+![Weekend edit](frontend/public/edit.jpg)
+
+## Try the prototype
+
+Use Node.js 24 and npm. From the repository root run
+
+```sh
+cd frontend
+npm ci
+npm run dev
+```
+
+Open the local URL Vite prints. Search for **burgundy fitted top under ₹1,200**. Select XS and see why the ₹899 offer drops out. Set an alert below ₹800, then open Saved → Updates → Simulate next update.
+
+## What works in v0.1.0
+
+- Browse 16 sample garments across 11 retailers and compare offers by size, price, delivery and returns.
+- Search by keywords, filter results and adjust ranking weights.
+- Explore price history, save searches and simulate price drops and restocks.
+
+The catalogue, offers, ratings and price histories are illustrative. Product images are AI-generated. Image uploads demonstrate a sample flow without recognition. Retailer links open homepages. Preferences and saved items live in browser storage. There is no server or background monitoring yet.
+
+## Development
+
+Run these checks from `frontend/` with Node.js 24.
+
+```sh
+npm test
+npm run check
+npm run build
+```
+
+Start with [catalogue and ranking](frontend/data.ts), [screens and state](frontend/main.tsx) or [cards and price history](frontend/Cards.tsx).
+
+## Build journal
+
+- [First prototype and engineering decisions](docs/devlogs/001-first-prototype.md)
+- [Roadmap](docs/roadmap.md)
+- [Release history](CHANGELOG.md)
+- [Devlog template](docs/devlogs/template.md)
+
+For each feature, open an issue with a shopper scenario and acceptance criteria. Create a branch, add tests, record decisions in a numbered devlog and link the issue in the pull request. Update the changelog when cutting a release.
