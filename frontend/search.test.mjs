@@ -36,3 +36,12 @@ test('sold-out XL has no current price or recommendation',()=>{
   assert.equal(xl.current,undefined)
   assert.equal(xl.difference,null)
 })
+
+import {cleanFilters} from './data.ts'
+test('cleared filters retain the query and other constraints',()=>{
+  const f=cleanFilters({size:'M',colour:'Black',budget:'1000'})
+  const remaining=cleanFilters({...f,colour:''})
+  assert.deepEqual(remaining,{budget:'1000',size:'M'})
+  assert.equal(JSON.stringify(remaining),JSON.stringify(cleanFilters({size:'M',budget:'1000'})))
+  assert.ok(search('Tops',remaining,'Balanced',initial).every(r=>r.p.category==='Tops'&&r.offer.cost<=1000&&r.offer.sizes.includes('M')))
+})

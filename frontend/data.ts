@@ -399,3 +399,12 @@ export function guidance(p: Item, size: string, days: number) {
     difference: current === undefined ? null : current - avg,
   };
 }
+
+// Keep saved search identity independent of filter selection order.
+export function cleanFilters(filters: Filters): Filters {
+  return Object.fromEntries(
+    Object.entries(filters)
+      .filter(([, value]) => Boolean(value))
+      .sort(([a], [b]) => a.localeCompare(b)),
+  );
+}
