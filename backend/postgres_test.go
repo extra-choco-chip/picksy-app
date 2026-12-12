@@ -80,4 +80,38 @@ func TestPostgresCatalogue(t *testing.T) {
 	if got := load().Products[0]; got.ID != 0 || got.Offers[0].ID != listing.ID {
 		t.Fatal("restock changed identity")
 	}
+
+	t.Run("retailer updates", func(t *testing.T) {
+		changes := []update{{"15-flipkart", listing.ObservedAt.Add(time.Hour), 799, []string{}}, {"4-flipkart", listing.ObservedAt.Add(time.Hour), 849, []string{"XS", "M"}}}
+		if _, err := applyUpdates(ctx, tx, "AJIO", changes); err == nil {
+			t.Fatal("cross-retailer write accepted")
+		}
+		exec("SAVEPOINT preview")
+		if n, err := applyUpdates(ctx, tx, "Flipkart", changes); err != nil || n != 2 {
+			t.Fatal(n, err)
+		}
+		if n, err := applyUpdates(ctx, tx, "Flipkart", changes); err != nil || n != 0 {
+			t.Fatal("replay", n, err)
+		}
+		got := load()
+		if got.Products[4].Price != 849 || len(got.Products[15].Offers) != 2 {
+			t.Fatal("incorrect catalogue after updates")
+		}
+		exec("ROLLBACK TO SAVEPOINT preview")
+		if load().Products[4].Price != 949 {
+			t.Fatal("preview persisted")
+		}
+		changes[1].at = listing.ObservedAt
+		if _, err := applyUpdates(ctx, tx, "Flipkart", changes); err == nil {
+			t.Fatal("conflict accepted")
+		}
+		exec("ROLLBACK TO SAVEPOINT preview")
+		if len(load().Products[15].Offers) != 3 {
+			t.Fatal("partial batch persisted")
+		}
+		changes[1].at = listing.ObservedAt.Add(-time.Hour)
+		if _, err := applyUpdates(ctx, tx, "Flipkart", changes[1:]); err == nil {
+			t.Fatal("stale feed accepted")
+		}
+	})
 }

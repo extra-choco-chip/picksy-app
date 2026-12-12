@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Preview and apply retailer CSV updates with a reviewed SKU mapping and transactional rollback.
+
 - Added optional PostgreSQL storage for listings and observations. Saved items keep their identity when another garment sells out.
 
 - Added a Go catalogue endpoint, JSON contract and optional API-backed React build.
