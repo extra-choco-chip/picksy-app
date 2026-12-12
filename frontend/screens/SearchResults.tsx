@@ -1,3 +1,4 @@
+import { rankPhoto, type Photo } from "../visual";
 import { alternatives } from "../matching";
 
 import { modes, parseQuery } from "../data";
@@ -25,7 +26,7 @@ type Props = {
   query: string;
   filters: Filters;
   setFilters: (f: Filters) => void;
-  photo: string;
+  photo?: Photo;
   run: RunSearch;
   rank: React.ReactNode;
   custom: React.ReactNode;
@@ -44,7 +45,11 @@ export function SearchResults({
   custom,
 }: Props) {
   const intent = parseQuery(query);
-  const hits = search(query, filters, shopper.mode, shopper.weights);
+  const results = (f: Filters) => {
+    const items = search(query, f, shopper.mode, shopper.weights);
+    return photo ? rankPhoto(items, photo) : items;
+  };
+  const hits = results(filters);
   const related =
     query && hits.length > 0 && hits.length < 5
       ? alternatives(
@@ -87,11 +92,19 @@ export function SearchResults({
       <h1>Search</h1>
       {bar}
       {photo && (
-        <p>
-          <img width="60" src={photo} /> Simulated visual results · sample tops
-        </p>
+        <div className="interpretation flex">
+          <img width="64" src={photo.preview} alt="Your search photo" />
+          <div>
+            <b>Visual matches</b>
+            <br />
+            <small>Sorted by colour, layout and texture</small>
+          </div>
+          <button className="pill" onClick={() => run("", filters)}>
+            Remove photo
+          </button>
+        </div>
       )}
-      {!query && (
+      {!photo && !query && (
         <div className="chips flex">
           {[
             "College fest under ₹1,500",
@@ -110,19 +123,24 @@ export function SearchResults({
         filters={filters}
         apply={setFilters}
         options={options}
-        count={(f) => search(query, f, shopper.mode, shopper.weights).length}
+        count={(f) => results(f).length}
       >
-        {rank}
-        <button
-          onClick={() => patch({ queries: toggle(shopper.queries, key) })}
-        >
-          <Bookmark
-            fill={shopper.queries.includes(key) ? "currentColor" : "none"}
-          />
-          {shopper.queries.includes(key) ? "Monitoring" : "Save search"}
-        </button>
+        {!photo && (
+          <>
+            {" "}
+            {rank}
+            <button
+              onClick={() => patch({ queries: toggle(shopper.queries, key) })}
+            >
+              <Bookmark
+                fill={shopper.queries.includes(key) ? "currentColor" : "none"}
+              />
+              {shopper.queries.includes(key) ? "Monitoring" : "Save search"}
+            </button>
+          </>
+        )}{" "}
       </SearchFilters>
-      {custom}
+      {!photo && custom}
       {query && intent.understood && (
         <div className="interpretation">
           {intent.requirements.length > 0 && (
@@ -142,7 +160,9 @@ export function SearchResults({
         {query && query.length < 40 && "for “" + query + "”"}
       </h2>
       {!hits.length ? (
-        !intent.understood ? (
+        photo ? (
+          <p>Try removing a filter or choosing another photo.</p>
+        ) : !intent.understood ? (
           <p>
             Try a category, colour or occasion, like “maroon top for a party”.
           </p>
@@ -158,16 +178,19 @@ export function SearchResults({
           {...actions}
           items={hits.map((r, i) => ({
             ...r,
+            reason: photo ? undefined : r.reason,
             label:
               i === 0
-                ? [
-                    "Best overall value",
-                    "Lowest price",
-                    "Best quality",
-                    "Top rated",
-                    "Closest match",
-                    "Your top pick",
-                  ][modes.indexOf(shopper.mode)]
+                ? photo
+                  ? "Closest visual match"
+                  : [
+                      "Best overall value",
+                      "Lowest price",
+                      "Best quality",
+                      "Top rated",
+                      "Closest match",
+                      "Your top pick",
+                    ][modes.indexOf(shopper.mode)]
                 : r.p.offers.length > 1
                   ? "Same item · " + r.p.offers.length + " stores"
                   : "",

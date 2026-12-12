@@ -24,7 +24,7 @@ Open the local URL Vite prints. Search for **burgundy fitted top under ₹1,200*
 - Search by keywords, filter results and adjust ranking weights.
 - Explore price history, save searches and simulate price drops and restocks.
 
-The catalogue, offers, ratings and price histories are illustrative. Product images are AI-generated. Image uploads demonstrate a sample flow without recognition. Retailer links open homepages. Preferences and saved items live in browser storage. The optional [Go catalogue API](docs/catalogue-api.md) serves a sample snapshot. With PostgreSQL connected, [price monitoring](docs/price-monitoring.md) uses imported observations and checks for changes while Picksy is open.
+The catalogue, offers, ratings and price histories are illustrative. Product images are AI-generated. [Image search](docs/devlogs/011-image-search.md) compares colour, layout and texture in your browser. Try the camera button with a centred garment photo and refine the results with Filters. Retailer links open homepages. Preferences and saved items live in browser storage. The optional [Go catalogue API](docs/catalogue-api.md) serves a sample snapshot. With PostgreSQL connected, [price monitoring](docs/price-monitoring.md) uses imported observations and checks for changes while Picksy is open.
 
 ## Development
 
@@ -56,6 +56,7 @@ Start with [catalogue and ranking](frontend/data.ts), [shopping screens](fronten
 - [Matching across retailers](docs/devlogs/008-product-matching.md)
 - [Understanding shopping preferences](docs/devlogs/009-search-intent.md)
 - [Building price and restock alerts](docs/devlogs/010-price-monitoring.md)
+- [From sample tops to visual search](docs/devlogs/011-image-search.md)
 - [Roadmap](docs/roadmap.md)
 - [Release history](CHANGELOG.md)
 - [Devlog template](docs/devlogs/template.md)
