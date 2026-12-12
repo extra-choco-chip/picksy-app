@@ -1,5 +1,7 @@
 /// <reference types="vite/client" />
 
+import { PhotoPicker } from "./PhotoPicker";
+import type { Photo } from "./visual";
 import { Tracking, CatalogueProvider } from "./Tracking";
 import React, { useState } from "react";
 import { createRoot } from "react-dom/client";
@@ -40,7 +42,7 @@ function App() {
     [chip, setChip] = useState("For you"),
     [size, setSize] = useState(""),
     [target, setTarget] = useState(""),
-    [photo, setPhoto] = useState(""),
+    [photo, setPhoto] = useState<Photo>(),
     [tab, setTab] = useState("Products"),
     [limit, setLimit] = useState(8);
   const p = id === null ? null : productById(id);
@@ -50,11 +52,12 @@ function App() {
   }
   function go(dest: string) {
     setPage(dest);
+    if (dest !== "Search") setPhoto(undefined);
     setId(null);
     history.replaceState(null, "", location.pathname);
     top();
   }
-  function run(s: string, f: Filters = {}, img = "") {
+  function run(s: string, f: Filters = {}, img?: Photo) {
     go("Search");
     setQuery(s);
     setDraft(s);
@@ -216,20 +219,7 @@ function App() {
               </button>
             </div>
             {modal === "Image search" ? (
-              <>
-                <p>
-                  Upload a photo to preview a sample search. Images stay on this
-                  device. No image recognition runs.
-                </p>
-                <input
-                  type="file"
-                  accept="image/*"
-                  onChange={(e) => {
-                    const file = e.target.files?.[0];
-                    if (file) run("Tops", {}, URL.createObjectURL(file));
-                  }}
-                />
-              </>
+              <PhotoPicker onResult={(result) => run("", {}, result)} />
             ) : modal === "Share" ? (
               <>
                 <input

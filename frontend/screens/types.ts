@@ -5,5 +5,5 @@ export type GridActions = Omit<ComponentProps<typeof Grid>, "items">;
 export type RunSearch = (
   query: string,
   filters?: Filters,
-  photo?: string,
+  photo?: import("../visual").Photo,
 ) => void;
