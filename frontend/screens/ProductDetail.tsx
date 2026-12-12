@@ -149,8 +149,7 @@ export function ProductDetail({
                   returns
                 </p>
                 <small>
-                  Seller · {p.brand} Official{" "}
-                  {o.store === shopper.store ? "♥" : ""}
+                  Seller · {o.seller} {o.store === shopper.store ? "♥" : ""}
                 </small>
               </div>
               {size && !o.sizes.includes(size) ? (

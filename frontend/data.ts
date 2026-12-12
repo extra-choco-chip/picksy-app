@@ -275,6 +275,7 @@ export const products = rows.map(
     quality,
     offers: ids.map((i, k) => ({
       store: stores[i],
+      seller: brand + " Official",
       url: "https://" + urls[i],
       cost: price + k * 150,
       days: 2 + ((id + k) % 5),

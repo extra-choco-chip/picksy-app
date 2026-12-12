@@ -24,7 +24,7 @@ Open the local URL Vite prints. Search for **burgundy fitted top under ₹1,200*
 - Search by keywords, filter results and adjust ranking weights.
 - Explore price history, save searches and simulate price drops and restocks.
 
-The catalogue, offers, ratings and price histories are illustrative. Product images are AI-generated. Image uploads demonstrate a sample flow without recognition. Retailer links open homepages. Preferences and saved items live in browser storage. There is no server or background monitoring yet.
+The catalogue, offers, ratings and price histories are illustrative. Product images are AI-generated. Image uploads demonstrate a sample flow without recognition. Retailer links open homepages. Preferences and saved items live in browser storage. The optional [Go catalogue API](docs/catalogue-api.md) serves a sample snapshot. Background monitoring remains simulated.
 
 ## Development
 
@@ -44,6 +44,7 @@ Start with [catalogue and ranking](frontend/data.ts), [shopping screens](fronten
 - [Size-specific price guidance](docs/devlogs/002-size-pricing.md)
 - [Mobile search filters](docs/devlogs/003-mobile-filters.md)
 - [Separating the shopping screens](docs/devlogs/004-shopping-screens.md)
+- [First Go catalogue API](docs/devlogs/005-catalogue-api.md)
 - [Roadmap](docs/roadmap.md)
 - [Release history](CHANGELOG.md)
 - [Devlog template](docs/devlogs/template.md)

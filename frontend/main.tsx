@@ -1,4 +1,5 @@
 /// <reference types="vite/client" />
+import { loadCatalogue } from "./catalogue";
 import React, { useState } from "react";
 import { createRoot } from "react-dom/client";
 import { X } from "lucide-react";
@@ -280,4 +281,30 @@ function App() {
     </>
   );
 }
-createRoot(document.getElementById("root")!).render(<App />);
+const root = createRoot(document.getElementById("root")!);
+async function start() {
+  if (import.meta.env.MODE === "api") {
+    root.render(
+      <main className="wrap" role="status">
+        Loading styles…
+      </main>,
+    );
+    try {
+      const catalogue = await loadCatalogue(products);
+      // Install the validated snapshot once, before any screen reads it.
+      products.splice(0, products.length, ...catalogue);
+    } catch {
+      root.render(
+        <main className="wrap">
+          <h1>We couldn’t load the catalogue.</h1>
+          <button className="primary" onClick={start}>
+            Try again
+          </button>
+        </main>,
+      );
+      return;
+    }
+  }
+  root.render(<App />);
+}
+void start();

@@ -1,0 +1,695 @@
+{
+  "currency": "INR",
+  "source": "mock",
+  "products": [
+    {
+      "id": 0,
+      "name": "Square-neck fitted top",
+      "brand": "SASSAFRAS",
+      "price": 899,
+      "colour": "Burgundy",
+      "material": "Cotton",
+      "style": "Going out",
+      "category": "Tops",
+      "rating": 4.6,
+      "quality": 86,
+      "offers": [
+        {
+          "store": "Myntra",
+          "url": "https://www.myntra.com",
+          "cost": 899,
+          "days": 2,
+          "returns": 7,
+          "sizes": [
+            "S",
+            "M",
+            "L"
+          ],
+          "id": "0-myntra",
+          "seller": "SASSAFRAS Official",
+          "observedAt": "2026-12-12T06:00:00Z"
+        },
+        {
+          "store": "AJIO",
+          "url": "https://www.ajio.com",
+          "cost": 1049,
+          "days": 3,
+          "returns": 14,
+          "sizes": [
+            "XS",
+            "M",
+            "L"
+          ],
+          "id": "0-ajio",
+          "seller": "SASSAFRAS Official",
+          "observedAt": "2026-12-12T06:00:00Z"
+        },
+        {
+          "store": "Nykaa Fashion",
+          "url": "https://www.nykaafashion.com",
+          "cost": 1199,
+          "days": 4,
+          "returns": 7,
+          "sizes": [
+            "XS",
+            "S",
+            "L"
+          ],
+          "id": "0-nykaa-fashion",
+          "seller": "SASSAFRAS Official",
+          "observedAt": "2026-12-12T06:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "name": "High-rise wide-leg jeans",
+      "brand": "Levi’s",
+      "price": 2299,
+      "colour": "Blue",
+      "material": "Denim",
+      "style": "College",
+      "category": "Jeans",
+      "rating": 4.8,
+      "quality": 98,
+      "offers": [
+        {
+          "store": "Levi’s",
+          "url": "https://levi.in",
+          "cost": 2299,
+          "days": 3,
+          "returns": 7,
+          "sizes": [
+            "XS",
+            "M",
+            "L"
+          ],
+          "id": "1-levi-s",
+          "seller": "Levi’s Official",
+          "observedAt": "2026-12-12T06:00:00Z"
+        },
+        {
+          "store": "Myntra",
+          "url": "https://www.myntra.com",
+          "cost": 2449,
+          "days": 4,
+          "returns": 14,
+          "sizes": [
+            "XS",
+            "S",
+            "L"
+          ],
+          "id": "1-myntra",
+          "seller": "Levi’s Official",
+          "observedAt": "2026-12-12T06:00:00Z"
+        },
+        {
+          "store": "AJIO",
+          "url": "https://www.ajio.com",
+          "cost": 2599,
+          "days": 5,
+          "returns": 7,
+          "sizes": [
+            "XS",
+            "S",
+            "M"
+          ],
+          "id": "1-ajio",
+          "seller": "Levi’s Official",
+          "observedAt": "2026-12-12T06:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Lace-trim bow cami top",
+      "brand": "Savana",
+      "price": 799,
+      "colour": "Ivory",
+      "material": "Cotton",
+      "style": "Coquette",
+      "category": "Tops",
+      "rating": 4.4,
+      "quality": 78,
+      "offers": [
+        {
+          "store": "Savana",
+          "url": "https://www.savana.com",
+          "cost": 799,
+          "days": 4,
+          "returns": 7,
+          "sizes": [
+            "XS",
+            "S",
+            "L"
+          ],
+          "id": "2-savana",
+          "seller": "Savana Official",
+          "observedAt": "2026-12-12T06:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Scoop-neck midi dress",
+      "brand": "H&M",
+      "price": 1499,
+      "colour": "Black",
+      "material": "Jersey",
+      "style": "Minimalist",
+      "category": "Dresses",
+      "rating": 4.7,
+      "quality": 90,
+      "offers": [
+        {
+          "store": "H&M",
+          "url": "https://www2.hm.com/en_in",
+          "cost": 1499,
+          "days": 5,
+          "returns": 7,
+          "sizes": [
+            "XS",
+            "S",
+            "M"
+          ],
+          "id": "3-h-m",
+          "seller": "H&M Official",
+          "observedAt": "2026-12-12T06:00:00Z"
+        },
+        {
+          "store": "Myntra",
+          "url": "https://www.myntra.com",
+          "cost": 1649,
+          "days": 6,
+          "returns": 14,
+          "sizes": [
+            "S",
+            "M",
+            "L"
+          ],
+          "id": "3-myntra",
+          "seller": "H&M Official",
+          "observedAt": "2026-12-12T06:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Wide-leg tailored trousers",
+      "brand": "Tokyo Talkies",
+      "price": 949,
+      "colour": "Black",
+      "material": "Crepe",
+      "style": "College",
+      "category": "Trousers",
+      "rating": 4.3,
+      "quality": 80,
+      "offers": [
+        {
+          "store": "Flipkart",
+          "url": "https://www.flipkart.com",
+          "cost": 949,
+          "days": 6,
+          "returns": 7,
+          "sizes": [
+            "S",
+            "M",
+            "L"
+          ],
+          "id": "4-flipkart",
+          "seller": "Tokyo Talkies Official",
+          "observedAt": "2026-12-12T06:00:00Z"
+        },
+        {
+          "store": "Myntra",
+          "url": "https://www.myntra.com",
+          "cost": 1099,
+          "days": 2,
+          "returns": 14,
+          "sizes": [
+            "XS",
+            "M",
+            "L"
+          ],
+          "id": "4-myntra",
+          "seller": "Tokyo Talkies Official",
+          "observedAt": "2026-12-12T06:00:00Z"
+        },
+        {
+          "store": "Amazon India",
+          "url": "https://www.amazon.in",
+          "cost": 1249,
+          "days": 3,
+          "returns": 7,
+          "sizes": [
+            "XS",
+            "S",
+            "L"
+          ],
+          "id": "4-amazon-india",
+          "seller": "Tokyo Talkies Official",
+          "observedAt": "2026-12-12T06:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Oversized striped shirt",
+      "brand": "Zara",
+      "price": 1990,
+      "colour": "Blue",
+      "material": "Cotton",
+      "style": "College",
+      "category": "Shirts",
+      "rating": 4.8,
+      "quality": 93,
+      "offers": [
+        {
+          "store": "Zara",
+          "url": "https://www.zara.com/in",
+          "cost": 1990,
+          "days": 2,
+          "returns": 7,
+          "sizes": [
+            "XS",
+            "M",
+            "L"
+          ],
+          "id": "5-zara",
+          "seller": "Zara Official",
+          "observedAt": "2026-12-12T06:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Bias-cut midi skirt",
+      "brand": "NEWME",
+      "price": 1099,
+      "colour": "Burgundy",
+      "material": "Satin",
+      "style": "Going out",
+      "category": "Skirts",
+      "rating": 4.5,
+      "quality": 84,
+      "offers": [
+        {
+          "store": "NEWME",
+          "url": "https://newme.asia",
+          "cost": 1099,
+          "days": 3,
+          "returns": 7,
+          "sizes": [
+            "XS",
+            "S",
+            "L"
+          ],
+          "id": "6-newme",
+          "seller": "NEWME Official",
+          "observedAt": "2026-12-12T06:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Embroidered short kurti",
+      "brand": "Libas",
+      "price": 849,
+      "colour": "Ivory",
+      "material": "Cotton",
+      "style": "College",
+      "category": "Kurtis",
+      "rating": 4.7,
+      "quality": 92,
+      "offers": [
+        {
+          "store": "AJIO",
+          "url": "https://www.ajio.com",
+          "cost": 849,
+          "days": 4,
+          "returns": 7,
+          "sizes": [
+            "XS",
+            "S",
+            "M"
+          ],
+          "id": "7-ajio",
+          "seller": "Libas Official",
+          "observedAt": "2026-12-12T06:00:00Z"
+        },
+        {
+          "store": "Amazon India",
+          "url": "https://www.amazon.in",
+          "cost": 999,
+          "days": 5,
+          "returns": 14,
+          "sizes": [
+            "S",
+            "M",
+            "L"
+          ],
+          "id": "7-amazon-india",
+          "seller": "Libas Official",
+          "observedAt": "2026-12-12T06:00:00Z"
+        },
+        {
+          "store": "Myntra",
+          "url": "https://www.myntra.com",
+          "cost": 1149,
+          "days": 6,
+          "returns": 7,
+          "sizes": [
+            "XS",
+            "M",
+            "L"
+          ],
+          "id": "7-myntra",
+          "seller": "Libas Official",
+          "observedAt": "2026-12-12T06:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Square-neck fitted top",
+      "brand": "Littlebox",
+      "price": 699,
+      "colour": "Black",
+      "material": "Jersey",
+      "style": "Minimalist",
+      "category": "Tops",
+      "rating": 4.2,
+      "quality": 77,
+      "offers": [
+        {
+          "store": "Littlebox",
+          "url": "https://littleboxindia.com",
+          "cost": 699,
+          "days": 5,
+          "returns": 7,
+          "sizes": [
+            "S",
+            "M",
+            "L"
+          ],
+          "id": "8-littlebox",
+          "seller": "Littlebox Official",
+          "observedAt": "2026-12-12T06:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Floral sundress",
+      "brand": "Savana",
+      "price": 1399,
+      "colour": "Pink",
+      "material": "Viscose",
+      "style": "Coquette",
+      "category": "Dresses",
+      "rating": 4.4,
+      "quality": 81,
+      "offers": [
+        {
+          "store": "Savana",
+          "url": "https://www.savana.com",
+          "cost": 1399,
+          "days": 6,
+          "returns": 7,
+          "sizes": [
+            "XS",
+            "M",
+            "L"
+          ],
+          "id": "9-savana",
+          "seller": "Savana Official",
+          "observedAt": "2026-12-12T06:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "name": "Straight-leg jeans",
+      "brand": "Levi’s",
+      "price": 2699,
+      "colour": "Blue",
+      "material": "Denim",
+      "style": "Minimalist",
+      "category": "Jeans",
+      "rating": 4.9,
+      "quality": 99,
+      "offers": [
+        {
+          "store": "Myntra",
+          "url": "https://www.myntra.com",
+          "cost": 2699,
+          "days": 2,
+          "returns": 7,
+          "sizes": [
+            "XS",
+            "S",
+            "L"
+          ],
+          "id": "10-myntra",
+          "seller": "Levi’s Official",
+          "observedAt": "2026-12-12T06:00:00Z"
+        },
+        {
+          "store": "Levi’s",
+          "url": "https://levi.in",
+          "cost": 2849,
+          "days": 3,
+          "returns": 14,
+          "sizes": [
+            "XS",
+            "S",
+            "M"
+          ],
+          "id": "10-levi-s",
+          "seller": "Levi’s Official",
+          "observedAt": "2026-12-12T06:00:00Z"
+        },
+        {
+          "store": "Amazon India",
+          "url": "https://www.amazon.in",
+          "cost": 2999,
+          "days": 4,
+          "returns": 7,
+          "sizes": [
+            "S",
+            "M",
+            "L"
+          ],
+          "id": "10-amazon-india",
+          "seller": "Levi’s Official",
+          "observedAt": "2026-12-12T06:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "name": "Relaxed linen trousers",
+      "brand": "H&M",
+      "price": 1899,
+      "colour": "Ivory",
+      "material": "Linen",
+      "style": "Minimalist",
+      "category": "Trousers",
+      "rating": 4.6,
+      "quality": 95,
+      "offers": [
+        {
+          "store": "H&M",
+          "url": "https://www2.hm.com/en_in",
+          "cost": 1899,
+          "days": 3,
+          "returns": 7,
+          "sizes": [
+            "XS",
+            "S",
+            "M"
+          ],
+          "id": "11-h-m",
+          "seller": "H&M Official",
+          "observedAt": "2026-12-12T06:00:00Z"
+        },
+        {
+          "store": "Myntra",
+          "url": "https://www.myntra.com",
+          "cost": 2049,
+          "days": 4,
+          "returns": 14,
+          "sizes": [
+            "S",
+            "M",
+            "L"
+          ],
+          "id": "11-myntra",
+          "seller": "H&M Official",
+          "observedAt": "2026-12-12T06:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "name": "Bow-detail fitted top",
+      "brand": "NEWME",
+      "price": 749,
+      "colour": "Pink",
+      "material": "Jersey",
+      "style": "Coquette",
+      "category": "Tops",
+      "rating": 4.5,
+      "quality": 82,
+      "offers": [
+        {
+          "store": "NEWME",
+          "url": "https://newme.asia",
+          "cost": 749,
+          "days": 4,
+          "returns": 7,
+          "sizes": [
+            "S",
+            "M",
+            "L"
+          ],
+          "id": "12-newme",
+          "seller": "NEWME Official",
+          "observedAt": "2026-12-12T06:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "name": "Relaxed linen shirt",
+      "brand": "MANGO",
+      "price": 2199,
+      "colour": "White",
+      "material": "Linen",
+      "style": "Minimalist",
+      "category": "Shirts",
+      "rating": 4.8,
+      "quality": 96,
+      "offers": [
+        {
+          "store": "Nykaa Fashion",
+          "url": "https://www.nykaafashion.com",
+          "cost": 2199,
+          "days": 5,
+          "returns": 7,
+          "sizes": [
+            "XS",
+            "M",
+            "L"
+          ],
+          "id": "13-nykaa-fashion",
+          "seller": "MANGO Official",
+          "observedAt": "2026-12-12T06:00:00Z"
+        },
+        {
+          "store": "Myntra",
+          "url": "https://www.myntra.com",
+          "cost": 2349,
+          "days": 6,
+          "returns": 14,
+          "sizes": [
+            "XS",
+            "S",
+            "L"
+          ],
+          "id": "13-myntra",
+          "seller": "MANGO Official",
+          "observedAt": "2026-12-12T06:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "name": "High-rise mini skirt",
+      "brand": "Littlebox",
+      "price": 899,
+      "colour": "Black",
+      "material": "Crepe",
+      "style": "Going out",
+      "category": "Skirts",
+      "rating": 4.3,
+      "quality": 79,
+      "offers": [
+        {
+          "store": "Littlebox",
+          "url": "https://littleboxindia.com",
+          "cost": 899,
+          "days": 6,
+          "returns": 7,
+          "sizes": [
+            "XS",
+            "S",
+            "L"
+          ],
+          "id": "14-littlebox",
+          "seller": "Littlebox Official",
+          "observedAt": "2026-12-12T06:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "name": "Printed everyday kurti",
+      "brand": "Libas",
+      "price": 649,
+      "colour": "Pink",
+      "material": "Cotton",
+      "style": "College",
+      "category": "Kurtis",
+      "rating": 4.5,
+      "quality": 89,
+      "offers": [
+        {
+          "store": "Amazon India",
+          "url": "https://www.amazon.in",
+          "cost": 649,
+          "days": 2,
+          "returns": 7,
+          "sizes": [
+            "XS",
+            "S",
+            "M"
+          ],
+          "id": "15-amazon-india",
+          "seller": "Libas Official",
+          "observedAt": "2026-12-12T06:00:00Z"
+        },
+        {
+          "store": "Flipkart",
+          "url": "https://www.flipkart.com",
+          "cost": 799,
+          "days": 3,
+          "returns": 14,
+          "sizes": [
+            "S",
+            "M",
+            "L"
+          ],
+          "id": "15-flipkart",
+          "seller": "Libas Official",
+          "observedAt": "2026-12-12T06:00:00Z"
+        },
+        {
+          "store": "Myntra",
+          "url": "https://www.myntra.com",
+          "cost": 949,
+          "days": 4,
+          "returns": 7,
+          "sizes": [
+            "XS",
+            "M",
+            "L"
+          ],
+          "id": "15-myntra",
+          "seller": "Libas Official",
+          "observedAt": "2026-12-12T06:00:00Z"
+        }
+      ]
+    }
+  ]
+}
