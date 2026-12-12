@@ -28,6 +28,7 @@ import {
   factors,
   type Filters,
 } from "./data";
+import { bestOffer } from "./data";
 import { Grid, History } from "./Cards";
 import "./style.css";
 const toggle = <T,>(a: T[], x: T) =>
@@ -231,9 +232,11 @@ function App() {
       ([k, v]) =>
         products[+k.split("-")[0]].name +
         " · " +
-        (k.includes("-")
+        (k.includes("-") && !k.endsWith("-price")
           ? v + " back in stock"
-          : "Price dropped to " + money(+v - 1)),
+          : (k.split("-")[1] || "Any size") +
+            " · Price dropped to " +
+            money(+v - 1)),
     );
     u.queries.forEach((x) => {
       const [s, f] = JSON.parse(x),
@@ -255,7 +258,8 @@ function App() {
       read: false,
     });
   }
-  const active = p?.offers.find((o) => !size || o.sizes.includes(size));
+  const active = p && bestOffer(p, size);
+  const priceKey = size ? id + "-" + size + "-price" : String(id);
   const restock = id + "-" + size;
   return (
     <>
@@ -364,18 +368,24 @@ function App() {
                     />
                     {u.saved.includes(p.id) ? "Saved" : "Save"}
                   </button>
-                  <button
-                    className="pill"
-                    onClick={() => {
-                      A(u.alerts[p.id] || String(p.price - 100));
-                      M("Price alert");
-                    }}
-                  >
-                    <Bell />
-                    {u.alerts[p.id]
-                      ? money(+u.alerts[p.id])
-                      : "Set target price"}
-                  </button>
+                  {active && (
+                    <button
+                      className="pill"
+                      onClick={() => {
+                        A(u.alerts[priceKey] || String(active.cost - 100));
+                        M(
+                          size
+                            ? "Price alert · " + size
+                            : "Price alert · any size",
+                        );
+                      }}
+                    >
+                      <Bell />
+                      {u.alerts[priceKey]
+                        ? money(+u.alerts[priceKey])
+                        : "Set target price"}
+                    </button>
+                  )}
                 </div>
                 {!active && (
                   <button
@@ -422,7 +432,7 @@ function App() {
                   </div>
                 ))}
                 <small>Sample listings open retailer homepages.</small>
-                <History key={p.id} p={p} />
+                <History key={p.id} p={p} size={size} />
               </div>
             </div>
             <h2>Similar styles you might love</h2>
@@ -659,11 +669,18 @@ function App() {
                   const i = +k.split("-")[0];
                   return (
                     <div className="row offer" key={k}>
-                      <button onClick={() => open(i)}>
+                      <button
+                        onClick={() => {
+                          open(i);
+                          S(k.split("-")[1] || "");
+                        }}
+                      >
                         {products[i].name} ·{" "}
-                        {k.includes("-")
+                        {k.includes("-") && !k.endsWith("-price")
                           ? "Restock " + v
-                          : "Below " + money(+v)}
+                          : (k.split("-")[1] || "Any size") +
+                            " · Below " +
+                            money(+v)}
                       </button>
                       <button
                         onClick={() => {
@@ -840,13 +857,13 @@ function App() {
                     disabled={
                       !(
                         +target > 1 &&
-                        +target <= p.price &&
+                        +target <= (active?.cost ?? 0) &&
                         Number.isInteger(+target)
                       )
                     }
                     onClick={() => {
                       patch({
-                        alerts: { ...u.alerts, [p.id]: target },
+                        alerts: { ...u.alerts, [priceKey]: target },
                         saved: [...new Set([p.id, ...u.saved])],
                       });
                       M("");
@@ -855,8 +872,8 @@ function App() {
                     Save alert
                   </button>
                   <p>
-                    Choose up to {money(p.price)}. Try a simulated drop in Saved
-                    → Updates.
+                    Choose up to {money(active?.cost ?? 0)}. Try a simulated
+                    drop in Saved → Updates.
                   </p>
                 </>
               )

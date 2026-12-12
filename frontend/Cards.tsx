@@ -1,6 +1,6 @@
 import React from "react";
 import { Heart, TrendingDown } from "lucide-react";
-import { money, type Item } from "./data";
+import { money, guidance, type Item } from "./data";
 export function Grid({
   items,
   open,
@@ -51,13 +51,9 @@ export function Grid({
     </div>
   );
 }
-export function History({ p }: { p: Item }) {
+export function History({ p, size }: { p: Item; size: string }) {
   const [days, D] = React.useState(60);
-  const values = [200, 100, 250, -50, 150, 200, 50, 150, 50, 100, 0, 0]
-    .slice(-days / 7.5)
-    .map((v) => p.price + (p.id % 3 === 1 ? -v : v));
-  const avg = Math.round(values.reduce((a, b) => a + b) / values.length),
-    low = Math.min(...values);
+  const { values, avg, low, current, difference } = guidance(p, size, days);
   return (
     <section>
       <div className="row">
@@ -74,6 +70,7 @@ export function History({ p }: { p: Item }) {
           ))}
         </select>
       </div>
+      <small>Lowest prices across all sizes and stores</small>
       <svg
         viewBox="0 0 360 78"
         width="100%"
@@ -95,13 +92,30 @@ export function History({ p }: { p: Item }) {
       <div className="row">
         <small>Low {money(low)}</small>
         <small>Average {money(avg)}</small>
-        <b>Now {money(p.price)}</b>
+        <small>Any size {money(p.price)}</small>
       </div>
-      <p>
-        {avg > p.price ? "Good time to buy" : "Consider waiting"} ·{" "}
-        {money(Math.abs(avg - p.price))} {avg > p.price ? "below" : "above"} the{" "}
-        {days}-day average across stores.
-      </p>
+      {difference === null || current === undefined ? (
+        <p>
+          Size {size} is sold out. Set a restock alert to hear when it returns.
+        </p>
+      ) : (
+        <p>
+          <b>
+            {difference < 0
+              ? "Good time to buy"
+              : difference > 0
+                ? "Consider waiting"
+                : "At the average price"}
+          </b>
+          <br />
+          {size ? "Size " + size : "The lowest offer"} costs {money(current)},{" "}
+          {difference === 0
+            ? "equal to"
+            : money(Math.abs(difference)) +
+              (difference < 0 ? " below" : " above")}{" "}
+          the {days}-day average across all sizes.
+        </p>
+      )}
     </section>
   );
 }

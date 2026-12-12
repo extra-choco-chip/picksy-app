@@ -18,3 +18,21 @@ test('all ranking modes honour size and budget on the same offer',()=>{
 test('college trousers match the query',()=>{
   assert.equal(search('black wide-leg trousers for college',{},'Balanced',initial)[0].p.id,4)
 })
+
+import {guidance,products} from './data.ts'
+test('XS costs more than the all-size average and M costs less',()=>{
+  const top=products[0]
+  for(const days of [30,60,90]){
+    const xs=guidance(top,'XS',days),m=guidance(top,'M',days)
+    assert.equal(xs.current,1049)
+    assert.equal(m.current,899)
+    assert.ok(xs.difference>0 && m.difference<0)
+    assert.equal(xs.avg,m.avg)
+    assert.equal(guidance(top,'',days).current,899)
+  }
+})
+test('sold-out XL has no current price or recommendation',()=>{
+  const xl=guidance(products[0],'XL',60)
+  assert.equal(xl.current,undefined)
+  assert.equal(xl.difference,null)
+})
