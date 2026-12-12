@@ -1,6 +1,6 @@
 import { toggle } from "../useShopper";
 import React from "react";
-import { products, money } from "../data";
+import { productById, money } from "../data";
 import { Grid } from "../Cards";
 import type { GridActions, RunSearch } from "./types";
 import type { Shopper, Patch } from "../useShopper";
@@ -44,10 +44,21 @@ export function Saved({
       </div>
       {tab === "Products" ? (
         shopper.saved.length ? (
-          <Grid
-            {...actions}
-            items={shopper.saved.map((i) => ({ p: products[i] }))}
-          />
+          <>
+            {shopper.saved.some((i) => !productById(i)) && (
+              <p>
+                Some saved styles are out of stock. They’ll reappear here when
+                available.
+              </p>
+            )}
+            <Grid
+              {...actions}
+              items={shopper.saved.flatMap((i) => {
+                const p = productById(i);
+                return p ? [{ p }] : [];
+              })}
+            />
+          </>
         ) : (
           <p>Tap a heart to save a style.</p>
         )
@@ -75,15 +86,17 @@ export function Saved({
         Object.keys(shopper.alerts).length ? (
           Object.entries(shopper.alerts).map(([k, v]) => {
             const i = +k.split("-")[0];
+            const item = productById(i);
             return (
               <div className="row offer" key={k}>
                 <button
+                  disabled={!item}
                   onClick={() => {
                     open(i);
                     setSize(k.split("-")[1] || "");
                   }}
                 >
-                  {products[i].name} ·{" "}
+                  {item?.name ?? "Unavailable style"} ·{" "}
                   {k.includes("-") && !k.endsWith("-price")
                     ? "Restock " + v
                     : (k.split("-")[1] || "Any size") + " · Below " + money(+v)}

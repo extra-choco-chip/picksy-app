@@ -5,6 +5,7 @@ import { createRoot } from "react-dom/client";
 import { X } from "lucide-react";
 import {
   products,
+  productById,
   search,
   cleanFilters,
   money,
@@ -26,7 +27,7 @@ function App() {
   const { rank, custom } = useRanking(shopper, patch);
   const [page, setPage] = useState("Home"),
     [id, setId] = useState<number | null>(() =>
-      products[+location.hash.slice(1)] && location.hash
+      productById(+location.hash.slice(1)) && location.hash
         ? +location.hash.slice(1)
         : null,
     ),
@@ -40,7 +41,7 @@ function App() {
     [photo, setPhoto] = useState(""),
     [tab, setTab] = useState("Products"),
     [limit, setLimit] = useState(8);
-  const p = id === null ? null : products[id];
+  const p = id === null ? null : productById(id);
   function top() {
     window.scrollTo(0, 0);
     setModal("");
@@ -82,16 +83,18 @@ function App() {
     patch({ read: true });
   }
   function simulate() {
-    const messages = Object.entries(shopper.alerts).map(
-      ([k, v]) =>
-        products[+k.split("-")[0]].name +
-        " · " +
-        (k.includes("-") && !k.endsWith("-price")
-          ? v + " back in stock"
-          : (k.split("-")[1] || "Any size") +
-            " · Price dropped to " +
-            money(+v - 1)),
-    );
+    const messages = Object.entries(shopper.alerts)
+      .filter(([key]) => productById(+key.split("-")[0]))
+      .map(
+        ([k, v]) =>
+          productById(+k.split("-")[0])?.name +
+          " · " +
+          (k.includes("-") && !k.endsWith("-price")
+            ? v + " back in stock"
+            : (k.split("-")[1] || "Any size") +
+              " · Price dropped to " +
+              money(+v - 1)),
+      );
     shopper.queries.forEach((x) => {
       const [s, f] = JSON.parse(x),
         r = search(s, f, shopper.mode, shopper.weights)[0];

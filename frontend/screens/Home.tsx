@@ -89,6 +89,7 @@ export function Home({
           View all <ArrowRight size={17} />
         </button>
       </div>
+      {!picks.length && <p>No styles available right now.</p>}
       <Grid
         {...actions}
         items={picks.slice(0, limit).map((p) => ({

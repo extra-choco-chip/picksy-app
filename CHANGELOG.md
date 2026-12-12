@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added optional PostgreSQL storage for listings and observations. Saved items keep their identity when another garment sells out.
+
 - Added a Go catalogue endpoint, JSON contract and optional API-backed React build.
 
 - Compare prices for the selected size against the all-size average. Keep price alerts separate by size.

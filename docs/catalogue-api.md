@@ -19,7 +19,7 @@ The first endpoint delivers the complete sample catalogue in one response. React
 | offers[].days, returns | Estimated delivery time and return window in days. |
 | offers[].observedAt | UTC timestamp of this sample observation in RFC 3339 format. |
 
-Offers belong to a single garment and are sorted by increasing cost. A similar style gets a separate garment ID. IDs must survive reordering. This prototype uses numeric IDs 0 through 15 and local images. A future feed needs an explicit image URL and support for catalogue additions and removals.
+Offers belong to a single garment and are sorted by increasing cost. A similar style gets a separate garment ID. IDs must survive reordering. This prototype uses numeric IDs 0 through 15 and local images. A future feed needs an explicit image URL and support for catalogue additions.
 
 ## Example decision
 
@@ -40,4 +40,4 @@ go run . -web ../frontend/dist
 
 Open http://localhost:8080 to use the Go-backed storefront. Inspect http://localhost:8080/api/v1/catalogue for the raw response. Omit the web flag for API-only mode. The standalone Vite demo continues to use bundled data.
 
-The fixture is a snapshot. Run the frontend tests when editing either source to catch drift. No live retailer feeds, scheduled updates or persistent database are included.
+The fixture is a snapshot. Run the frontend tests when editing either source to catch drift. For persistent storage see [PostgreSQL setup](postgresql.md). With PICKSY_DATABASE_URL set, each request reads the latest observations. Database failures return HTTP 503. Products with no available sizes are omitted, so the array may be empty. The source remains mock.

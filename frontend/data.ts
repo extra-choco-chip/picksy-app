@@ -409,3 +409,7 @@ export function cleanFilters(filters: Filters): Filters {
       .sort(([a], [b]) => a.localeCompare(b)),
   );
 }
+
+export function productById(id: number, catalogue: Item[] = products) {
+  return catalogue.find((item) => item.id === id);
+}
