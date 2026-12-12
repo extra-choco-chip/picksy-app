@@ -7,14 +7,19 @@ export function Grid({
   save,
   saved,
 }: {
-  items: { p: Item; offer?: Item["offers"][number]; label?: string }[];
+  items: {
+    p: Item;
+    offer?: Item["offers"][number];
+    label?: string;
+    reason?: string;
+  }[];
   open: (i: number) => void;
   save: (i: number) => void;
   saved: number[];
 }) {
   return (
     <div className="grid">
-      {items.map(({ p, offer = p.offers[0], label }) => (
+      {items.map(({ p, offer = p.offers[0], label, reason }) => (
         <article key={p.id}>
           <button className="card" onClick={() => open(p.id)}>
             <img src={"/" + p.id + ".jpg"} alt={p.colour + " " + p.name} />
@@ -38,6 +43,12 @@ export function Grid({
                 : p.material}
             </small>
           </button>
+          {reason && (
+            <details className="whyMatch">
+              <summary>Why this pick?</summary>
+              <p>{reason}</p>
+            </details>
+          )}
           <button
             className="heart"
             aria-label={"Save " + p.name}

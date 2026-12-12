@@ -1,3 +1,4 @@
+import { alternatives } from "../matching";
 import React from "react";
 import { History } from "../Cards";
 import { ArrowLeft, Share2, Bell, Heart, ExternalLink } from "lucide-react";
@@ -33,6 +34,13 @@ export function ProductDetail({
   setModal,
   setTarget,
 }: Props) {
+  const related = alternatives(
+    p,
+    products.flatMap((item) => {
+      const offer = item.offers.find((o) => !size || o.sizes.includes(size));
+      return offer ? [{ p: item, offer }] : [];
+    }),
+  );
   const id = p.id;
   const restock = id + "-" + size;
   const { open, save } = actions;
@@ -68,7 +76,15 @@ export function ProductDetail({
           <div className="flex">
             Colour ·{" "}
             {products
-              .filter((x) => x.id === id || x.name === p.name)
+              .filter(
+                (x) =>
+                  x.id === id ||
+                  (x.name === p.name &&
+                    related.some(
+                      (item) =>
+                        item.p.id === x.id && item.label === "Similar style",
+                    )),
+              )
               .map((x) => (
                 <button
                   key={x.id}
@@ -165,20 +181,12 @@ export function ProductDetail({
           <History key={p.id} p={p} size={size} />
         </div>
       </div>
-      <h2>Similar styles you might love</h2>
-      <Grid
-        {...actions}
-        items={products
-          .filter(
-            (x) =>
-              x.id !== id && (x.style === p.style || x.category === p.category),
-          )
-          .map((x) => ({
-            p: x,
-            label:
-              x.category === p.category ? "Similar style" : "Same aesthetic",
-          }))}
-      />
+      {related.length > 0 && (
+        <>
+          <h2>More like this</h2>
+          <Grid {...actions} items={related} />
+        </>
+      )}
     </>
   );
 }

@@ -1,3 +1,5 @@
+import { alternatives } from "../matching";
+import { queryLimit } from "../data";
 import { modes } from "../data";
 import React from "react";
 import { SearchFilters } from "../SearchFilters";
@@ -42,6 +44,17 @@ export function SearchResults({
   custom,
 }: Props) {
   const hits = search(query, filters, shopper.mode, shopper.weights);
+  const related =
+    query && hits.length > 0 && hits.length < 5
+      ? alternatives(
+          hits[0].p,
+          search("", filters, shopper.mode, shopper.weights).filter(
+            (r) =>
+              !hits.some((h) => h.p.id === r.p.id) &&
+              r.offer.cost <= queryLimit(query),
+          ),
+        )
+      : [];
   const key =
     shopper.queries.find((entry) => {
       const [text, saved] = JSON.parse(entry);
@@ -134,31 +147,10 @@ export function SearchResults({
           }))}
         />
       )}
-      {query && hits.length > 0 && hits.length < 5 && (
+      {related.length > 0 && (
         <>
           <h2>More like this</h2>
-          <Grid
-            {...actions}
-            items={search("", filters, shopper.mode, shopper.weights)
-              .filter(
-                (r) =>
-                  !hits.some((h) => h.p === r.p) &&
-                  (r.p.category === hits[0].p.category ||
-                    r.p.style === hits[0].p.style) &&
-                  r.offer.cost <=
-                    +(
-                      query.replaceAll(",", "").match(/under\D*(\d+)/i)?.[1] ||
-                      Infinity
-                    ),
-              )
-              .map((r) => ({
-                ...r,
-                label:
-                  r.p.category === hits[0].p.category
-                    ? "Similar style"
-                    : "Same aesthetic",
-              }))}
-          />
+          <Grid {...actions} items={related} />
         </>
       )}
     </>
