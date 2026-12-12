@@ -28,6 +28,8 @@ The catalogue, offers, ratings and price histories are illustrative. Product ima
 
 ## Development
 
+For persistent sample inventory, follow the [PostgreSQL setup guide](docs/postgresql.md).
+
 Run these checks from `frontend/` with Node.js 24.
 
 ```sh
@@ -45,6 +47,7 @@ Start with [catalogue and ranking](frontend/data.ts), [shopping screens](fronten
 - [Mobile search filters](docs/devlogs/003-mobile-filters.md)
 - [Separating the shopping screens](docs/devlogs/004-shopping-screens.md)
 - [First Go catalogue API](docs/devlogs/005-catalogue-api.md)
+- [PostgreSQL and sold-out listings](docs/devlogs/006-postgresql.md)
 - [Roadmap](docs/roadmap.md)
 - [Release history](CHANGELOG.md)
 - [Devlog template](docs/devlogs/template.md)

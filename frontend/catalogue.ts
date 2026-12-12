@@ -14,15 +14,16 @@ export async function loadCatalogue(
     body.currency !== "INR" ||
     body.source !== "mock" ||
     !Array.isArray(body.products) ||
-    body.products.length !== expected.length
+    body.products.length > expected.length
   )
     throw new Error("Unexpected catalogue");
-  // Current saved items and local image paths rely on these fixed IDs.
+  // Sold-out garments can be missing. Only known IDs have local imagery.
+  const known = new Set(expected.map((item) => item.id));
   const items: Product[] = [...body.products].sort((a, b) => a.id - b.id);
   const ids = new Set<string>();
-  for (const [index, p] of items.entries()) {
+  for (const p of items) {
     if (
-      p.id !== expected[index].id ||
+      !known.delete(p.id) ||
       !Array.isArray(p.offers) ||
       !p.offers.length ||
       p.price !== p.offers[0].cost ||

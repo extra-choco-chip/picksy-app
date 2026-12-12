@@ -61,3 +61,16 @@ test('reordered products still resolve saved IDs, duplicate offers are rejected'
  copy.products[0].offers.push(copy.products[0].offers[0])
  await assert.rejects(loadCatalogue(products,asUrl(copy)),/Invalid offer/)
 })
+
+import {productById} from './data.ts'
+test('sold-out products cannot redirect a save to a different garment',async()=>{
+ const copy=structuredClone(fixture)
+ copy.products.shift()
+ const available=await loadCatalogue(products,asUrl(copy))
+ assert.equal(productById(0,available),undefined)
+ assert.equal(productById(1,available).name,products[1].name)
+ assert.equal(productById(0,products).name,products[0].name)
+ assert.deepEqual(await loadCatalogue(products,asUrl({...copy,products:[]})),[])
+ copy.products[1].id=copy.products[0].id
+ await assert.rejects(loadCatalogue(products,asUrl(copy)),/Invalid product/)
+})

@@ -1,6 +1,7 @@
 package main
 
 import (
+	"context"
 	"encoding/json"
 	"io"
 	"net/http"
@@ -14,7 +15,7 @@ func TestCatalogue(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	server := httptest.NewServer(routes(c, ""))
+	server := httptest.NewServer(routes(func(context.Context) (Catalogue, error) { return c, nil }, ""))
 	defer server.Close()
 	for _, tc := range []struct {
 		method, path string
@@ -78,5 +79,14 @@ func TestCatalogue(t *testing.T) {
 				}
 			}
 		})
+	}
+}
+
+func TestUnavailableCatalogue(t *testing.T) {
+	handler := routes(func(context.Context) (Catalogue, error) { return Catalogue{}, context.DeadlineExceeded }, "")
+	response := httptest.NewRecorder()
+	handler.ServeHTTP(response, httptest.NewRequest(http.MethodGet, "/api/v1/catalogue", nil))
+	if response.Code != http.StatusServiceUnavailable {
+		t.Fatalf("expected 503, got %d", response.Code)
 	}
 }

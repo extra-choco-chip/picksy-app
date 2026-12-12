@@ -1,6 +1,8 @@
 package main
 
 import (
+	"context"
+	"database/sql"
 	"embed"
 	"encoding/json"
 	"flag"
@@ -74,9 +76,19 @@ func loadCatalogue() (Catalogue, error) {
 	return c, nil
 }
 
-func routes(c Catalogue, web string) http.Handler {
+type catalogueReader func(context.Context) (Catalogue, error)
+
+func routes(read catalogueReader, web string) http.Handler {
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /api/v1/catalogue", func(w http.ResponseWriter, r *http.Request) {
+		ctx, cancel := context.WithTimeout(r.Context(), 5*time.Second)
+		defer cancel()
+		c, err := read(ctx)
+		if err != nil {
+			log.Printf("catalogue query failed: %v", err)
+			http.Error(w, "Catalogue temporarily unavailable", http.StatusServiceUnavailable)
+			return
+		}
 		w.Header().Set("Content-Type", "application/json")
 		if err := json.NewEncoder(w).Encode(c); err != nil {
 			log.Print(err)
@@ -90,17 +102,44 @@ func routes(c Catalogue, web string) http.Handler {
 }
 func main() {
 	web := flag.String("web", "", "optional Vite build directory")
+	initDB := flag.Bool("init-db", false, "create tables and seed sample data, then exit")
 	flag.Parse()
 	if *web != "" {
 		if _, err := os.Stat(filepath.Join(*web, "index.html")); err != nil {
 			log.Fatal(err)
 		}
 	}
-	c, err := loadCatalogue()
-	if err != nil {
-		log.Fatal(err)
+	var read catalogueReader
+	if url := os.Getenv("PICKSY_DATABASE_URL"); url != "" {
+		db, err := sql.Open("postgres", url)
+		if err != nil {
+			log.Fatal(err)
+		}
+		defer db.Close()
+		db.SetMaxOpenConns(8)
+		if *initDB {
+			c, err := loadCatalogue()
+			if err != nil {
+				log.Fatal(err)
+			}
+			if err = initialize(db, c); err != nil {
+				log.Fatal(err)
+			}
+			log.Print("Sample catalogue initialized")
+			return
+		}
+		read = func(ctx context.Context) (Catalogue, error) { return readCatalogue(ctx, db) }
+	} else {
+		if *initDB {
+			log.Fatal("set PICKSY_DATABASE_URL before initializing")
+		}
+		c, err := loadCatalogue()
+		if err != nil {
+			log.Fatal(err)
+		}
+		read = func(context.Context) (Catalogue, error) { return c, nil }
 	}
-	server := http.Server{Addr: "127.0.0.1:8080", Handler: routes(c, *web), ReadHeaderTimeout: 5 * time.Second}
+	server := http.Server{Addr: "127.0.0.1:8080", Handler: routes(read, *web), ReadHeaderTimeout: 5 * time.Second}
 	log.Print("Picksy at http://127.0.0.1:8080/api/v1/catalogue")
 	log.Fatal(server.ListenAndServe())
 }
