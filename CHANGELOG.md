@@ -4,6 +4,7 @@
 
 - Compare prices for the selected size against the all-size average. Keep price alerts separate by size.
 - Review and remove filters without losing the search. Cancel uncommitted changes by closing the dialog.
+- Split the frontend into screen components and isolate shopper preferences.
 
 ## v0.1.0 · 12 December 2026
 
