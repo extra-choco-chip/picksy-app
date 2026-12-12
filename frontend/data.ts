@@ -378,3 +378,24 @@ export function search(query: string, f: Filters, mode: string, w: number[]) {
     })
     .sort((a, b) => b.score - a.score);
 }
+
+// The mock time series records the lowest price across all sizes.
+export function bestOffer(p: Item, size: string) {
+  return p.offers
+    .filter((o) => !size || o.sizes.includes(size))
+    .sort((a, b) => a.cost - b.cost)[0] as Item["offers"][number] | undefined;
+}
+export function guidance(p: Item, size: string, days: number) {
+  const values = [200, 100, 250, -50, 150, 200, 50, 150, 50, 100, 0, 0]
+    .slice(-days / 7.5)
+    .map((v) => p.price + (p.id % 3 === 1 ? -v : v));
+  const avg = Math.round(values.reduce((a, b) => a + b) / values.length);
+  const current = bestOffer(p, size)?.cost;
+  return {
+    values,
+    avg,
+    low: Math.min(...values),
+    current,
+    difference: current === undefined ? null : current - avg,
+  };
+}

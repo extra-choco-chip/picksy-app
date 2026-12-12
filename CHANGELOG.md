@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Compare prices for the selected size against the all-size average. Keep price alerts separate by size.
+
 ## v0.1.0 · 12 December 2026
 
 - Imported the React, TypeScript and Vite prototype with a local fashion catalogue.
