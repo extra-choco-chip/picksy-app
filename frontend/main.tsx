@@ -10,7 +10,6 @@ import {
   ArrowRight,
   ArrowLeft,
   Share2,
-  SlidersHorizontal,
   X,
   Sparkles,
   ExternalLink,
@@ -28,7 +27,8 @@ import {
   factors,
   type Filters,
 } from "./data";
-import { bestOffer } from "./data";
+import { SearchFilters } from "./SearchFilters";
+import { bestOffer, cleanFilters } from "./data";
 import { Grid, History } from "./Cards";
 import "./style.css";
 const toggle = <T,>(a: T[], x: T) =>
@@ -92,7 +92,7 @@ function App() {
     go("Search");
     Q(s);
     T(s);
-    F(f);
+    F(cleanFilters(f));
     H(img);
   }
   function open(i: number) {
@@ -106,7 +106,14 @@ function App() {
   }
   const actions = { saved: u.saved, save, open };
   const hits = search(q, filters, u.mode, u.weights);
-  const key = JSON.stringify([q, filters]);
+  const key =
+    u.queries.find((entry) => {
+      const [text, saved] = JSON.parse(entry);
+      return (
+        text === q &&
+        JSON.stringify(cleanFilters(saved)) === JSON.stringify(filters)
+      );
+    }) ?? JSON.stringify([q, filters]);
   const cats = [
     "For you",
     "Under ₹999",
@@ -189,6 +196,7 @@ function App() {
   );
   const bar = (
     <form
+      className="searchForm"
       onSubmit={(e) => {
         e.preventDefault();
         run(draft);
@@ -541,11 +549,12 @@ function App() {
                 ))}
               </div>
             )}
-            <div className="row space tools">
-              <button className="pill" onClick={() => M("Filters")}>
-                <SlidersHorizontal />
-                Filters {Object.values(filters).filter(Boolean).length || ""}
-              </button>
+            <SearchFilters
+              filters={filters}
+              apply={F}
+              options={options}
+              count={(f) => search(q, f, u.mode, u.weights).length}
+            >
               {rank}
               <button
                 onClick={() => patch({ queries: toggle(u.queries, key) })}
@@ -555,16 +564,20 @@ function App() {
                 />
                 {u.queries.includes(key) ? "Monitoring" : "Save search"}
               </button>
-            </div>
+            </SearchFilters>
             {custom}
             <h2>
               {hits.length} {hits.length === 1 ? "style" : "styles"}{" "}
               {q && "for “" + q + "”"}
             </h2>
             {!hits.length ? (
-              <button className="pill" onClick={() => run("")}>
-                Clear search and filters
-              </button>
+              Object.keys(filters).length ? (
+                <p>Try removing a filter to see more styles.</p>
+              ) : (
+                <button className="pill" onClick={() => run("")}>
+                  Clear search
+                </button>
+              )
             ) : (
               <Grid
                 {...actions}
@@ -780,31 +793,7 @@ function App() {
                 <X />
               </button>
             </div>
-            {modal === "Filters" ? (
-              <>
-                <div className="fields">
-                  <label>
-                    Budget up to ₹
-                    <input
-                      type="number"
-                      value={filters.budget || ""}
-                      onChange={(e) =>
-                        F({ ...filters, budget: e.target.value })
-                      }
-                    />
-                  </label>
-                  {Object.entries(options).map(([k, v]) =>
-                    select(k, filters[k], v, (s) => F({ ...filters, [k]: s })),
-                  )}
-                </div>
-                <div className="row">
-                  <button onClick={() => F({})}>Reset</button>
-                  <button className="primary" onClick={() => M("")}>
-                    Show {hits.length} {hits.length === 1 ? "style" : "styles"}
-                  </button>
-                </div>
-              </>
-            ) : modal === "Image search" ? (
+            {modal === "Image search" ? (
               <>
                 <p>
                   Upload a photo to preview a sample search. Images stay on this

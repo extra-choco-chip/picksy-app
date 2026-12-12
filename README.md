@@ -42,6 +42,7 @@ Start with [catalogue and ranking](frontend/data.ts), [screens and state](fronte
 
 - [First prototype and engineering decisions](docs/devlogs/001-first-prototype.md)
 - [Size-specific price guidance](docs/devlogs/002-size-pricing.md)
+- [Mobile search filters](docs/devlogs/003-mobile-filters.md)
 - [Roadmap](docs/roadmap.md)
 - [Release history](CHANGELOG.md)
 - [Devlog template](docs/devlogs/template.md)

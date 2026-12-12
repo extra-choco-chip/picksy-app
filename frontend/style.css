@@ -22,7 +22,7 @@ button,
 a,
 .flex,
 .row,
-form,
+.searchForm,
 nav {
   display: flex;
   align-items: center;
@@ -134,7 +134,7 @@ a,
 section {
   color: var(--wine);
 }
-form {
+.searchForm {
   background: white;
   border: 1px solid #dbd2ca;
   border-radius: 32px;
@@ -154,16 +154,16 @@ select {
   width: 100%;
   margin: 7px 0 16px;
 }
-form input {
+.searchForm input {
   border: none;
   padding: 0;
   outline: none;
   margin: 0;
 }
-form:focus-within {
+.searchForm:focus-within {
   border-color: var(--wine);
 }
-form button:last-child {
+.searchForm button:last-child {
   border-left: 1px solid var(--line);
   padding-left: 18px;
 }
@@ -492,15 +492,102 @@ input[type="checkbox"] {
   .offer {
     font-size: 13px;
   }
-  form {
+  .searchForm {
     gap: 5px;
     padding: 5px 10px;
   }
-  form input {
+  .searchForm input {
     font-size: 13px;
   }
   .profile {
     padding: 0;
     max-height: none;
+  }
+}
+.activeFilters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.activeFilters button {
+  padding: 9px 13px;
+  background: #f5e8e4;
+  color: var(--wine);
+  border-radius: 24px;
+  font-size: 14px;
+}
+.activeFilters .clear {
+  background: none;
+  text-decoration: underline;
+}
+.filterSheet {
+  width: min(94vw, 500px);
+  max-width: 100%;
+  max-height: 94dvh;
+  background: #fffcf8;
+  border: none;
+  border-radius: 22px;
+  padding: 0;
+  color: inherit;
+}
+.filterSheet::backdrop {
+  background: #26141b66;
+}
+body:has(.filterSheet[open]) {
+  overflow: hidden;
+}
+.filterForm {
+  align-items: stretch;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  max-height: 90dvh;
+}
+.filterForm > .row {
+  padding: 13px 20px;
+}
+.filterForm h2 {
+  margin: 0;
+}
+.filterForm .fields {
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 12px 20px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-block: 1px solid var(--line);
+}
+.filterForm input,
+.filterForm select {
+  font-size: 16px;
+  height: 46px;
+  padding: 8px;
+  margin-bottom: 6px;
+}
+.filterForm button {
+  min-height: 44px;
+}
+@media (max-width: 720px) {
+  .filterSheet {
+    margin: auto auto 0;
+    width: 100%;
+    border-radius: 22px 22px 0 0;
+  }
+  .filterForm > .row:last-child {
+    padding-bottom: max(14px, env(safe-area-inset-bottom));
+  }
+  .tools {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 8px;
+  }
+  .tools select {
+    width: 100%;
+    max-width: none;
+  }
+  .tools > button:last-child {
+    grid-column: 1/-1;
+    justify-self: end;
+  }
+  .tools label {
+    min-width: 0;
   }
 }
