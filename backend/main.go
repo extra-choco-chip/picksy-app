@@ -1,0 +1,106 @@
+package main
+
+import (
+	"embed"
+	"encoding/json"
+	"flag"
+	"fmt"
+	"log"
+	"net/http"
+	"os"
+	"path/filepath"
+	"time"
+)
+
+//go:embed catalogue.json
+var assets embed.FS
+
+type Catalogue struct {
+	Currency string    `json:"currency"`
+	Source   string    `json:"source"`
+	Products []Product `json:"products"`
+}
+type Product struct {
+	ID       int     `json:"id"`
+	Name     string  `json:"name"`
+	Brand    string  `json:"brand"`
+	Price    int     `json:"price"`
+	Colour   string  `json:"colour"`
+	Material string  `json:"material"`
+	Style    string  `json:"style"`
+	Category string  `json:"category"`
+	Rating   float64 `json:"rating"`
+	Quality  int     `json:"quality"`
+	Offers   []Offer `json:"offers"`
+}
+type Offer struct {
+	ID         string    `json:"id"`
+	Store      string    `json:"store"`
+	Seller     string    `json:"seller"`
+	URL        string    `json:"url"`
+	Cost       int       `json:"cost"`
+	Days       int       `json:"days"`
+	Returns    int       `json:"returns"`
+	Sizes      []string  `json:"sizes"`
+	ObservedAt time.Time `json:"observedAt"`
+}
+
+func loadCatalogue() (Catalogue, error) {
+	var c Catalogue
+	raw, err := assets.ReadFile("catalogue.json")
+	if err != nil {
+		return c, err
+	}
+	if err = json.Unmarshal(raw, &c); err != nil {
+		return c, err
+	}
+	if c.Currency != "INR" || c.Source != "mock" || len(c.Products) == 0 {
+		return c, fmt.Errorf("invalid catalogue metadata")
+	}
+	seen := map[string]bool{}
+	for i, p := range c.Products {
+		if p.ID != i || len(p.Offers) == 0 || p.Price != p.Offers[0].Cost {
+			return c, fmt.Errorf("invalid product at index %d", i)
+		}
+		previous := 0
+		for _, o := range p.Offers {
+			if o.ID == "" || seen[o.ID] || o.Cost <= 0 || o.Cost < previous || len(o.Sizes) == 0 || o.ObservedAt.IsZero() {
+				return c, fmt.Errorf("invalid offer %q", o.ID)
+			}
+			seen[o.ID] = true
+			previous = o.Cost
+		}
+	}
+	return c, nil
+}
+
+func routes(c Catalogue, web string) http.Handler {
+	mux := http.NewServeMux()
+	mux.HandleFunc("GET /api/v1/catalogue", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		if err := json.NewEncoder(w).Encode(c); err != nil {
+			log.Print(err)
+		}
+	})
+	mux.Handle("GET /api/", http.NotFoundHandler())
+	if web != "" {
+		mux.Handle("GET /", http.FileServer(http.Dir(web)))
+	}
+	return mux
+}
+func main() {
+	web := flag.String("web", "", "optional Vite build directory")
+	flag.Parse()
+	if *web != "" {
+		if _, err := os.Stat(filepath.Join(*web, "index.html")); err != nil {
+			log.Fatal(err)
+		}
+	}
+	c, err := loadCatalogue()
+	if err != nil {
+		log.Fatal(err)
+	}
+	server := http.Server{Addr: "127.0.0.1:8080", Handler: routes(c, *web), ReadHeaderTimeout: 5 * time.Second}
+	log.Print("Picksy at http://127.0.0.1:8080/api/v1/catalogue")
+	log.Fatal(server.ListenAndServe())
+}

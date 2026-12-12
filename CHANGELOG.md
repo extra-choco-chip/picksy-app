@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added a Go catalogue endpoint, JSON contract and optional API-backed React build.
+
 - Compare prices for the selected size against the all-size average. Keep price alerts separate by size.
 - Review and remove filters without losing the search. Cancel uncommitted changes by closing the dialog.
 - Split the frontend into screen components and isolate shopper preferences.

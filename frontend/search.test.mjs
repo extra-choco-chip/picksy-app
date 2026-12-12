@@ -45,3 +45,19 @@ test('cleared filters retain the query and other constraints',()=>{
   assert.equal(JSON.stringify(remaining),JSON.stringify(cleanFilters({size:'M',budget:'1000'})))
   assert.ok(search('Tops',remaining,'Balanced',initial).every(r=>r.p.category==='Tops'&&r.offer.cost<=1000&&r.offer.sizes.includes('M')))
 })
+
+import {readFileSync} from 'node:fs'
+import {loadCatalogue} from './catalogue.ts'
+const fixture=JSON.parse(readFileSync(new URL('../backend/catalogue.json',import.meta.url),'utf8'))
+const asUrl=data=>'data:application/json,'+encodeURIComponent(JSON.stringify(data))
+test('API snapshot matches every local garment and store listing',async()=>{
+ const result=await loadCatalogue(products,process.env.PICKSY_TEST_URL||asUrl(fixture))
+ assert.deepEqual(result.map(p=>({...p,offers:p.offers.map(({id,observedAt,...o})=>o)})),products)
+})
+test('reordered products still resolve saved IDs, duplicate offers are rejected',async()=>{
+ const copy=structuredClone(fixture)
+ copy.products.reverse()
+ assert.equal((await loadCatalogue(products,asUrl(copy)))[0].id,0)
+ copy.products[0].offers.push(copy.products[0].offers[0])
+ await assert.rejects(loadCatalogue(products,asUrl(copy)),/Invalid offer/)
+})
