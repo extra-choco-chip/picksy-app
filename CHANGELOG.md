@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Review candidate identities and expand recommendations to see shared design details.
+
 - Preview and apply retailer CSV updates with a reviewed SKU mapping and transactional rollback.
 
 - Added optional PostgreSQL storage for listings and observations. Saved items keep their identity when another garment sells out.

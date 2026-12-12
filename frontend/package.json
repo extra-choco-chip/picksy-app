@@ -3,11 +3,12 @@
   "version": "0.1.0",
   "description": "",
   "scripts": {
-    "test": "node --test search.test.mjs",
+    "test": "node --test search.test.mjs matching/matching.test.mjs",
     "build": "vite build",
     "dev": "vite",
     "check": "tsc --noEmit --jsx react-jsx --moduleResolution bundler --module esnext --target es2022 --skipLibCheck main.tsx Cards.tsx",
-    "build:api": "vite build --mode api"
+    "build:api": "vite build --mode api",
+    "match": "node matching/review.mjs"
   },
   "keywords": [],
   "author": "",

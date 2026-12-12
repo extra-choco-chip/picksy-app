@@ -30,6 +30,7 @@ The catalogue, offers, ratings and price histories are illustrative. Product ima
 
 For persistent sample inventory, follow the [PostgreSQL setup guide](docs/postgresql.md).
 Try the [CSV importer](docs/retailer-import.md) with synthetic price and stock updates.
+Review [cross-retailer matches](docs/product-matching.md) with `npm run match` from frontend.
 
 Run these checks from `frontend/` with Node.js 24.
 
@@ -50,6 +51,7 @@ Start with [catalogue and ranking](frontend/data.ts), [shopping screens](fronten
 - [First Go catalogue API](docs/devlogs/005-catalogue-api.md)
 - [PostgreSQL and sold-out listings](docs/devlogs/006-postgresql.md)
 - [Retailer import experiment](docs/devlogs/007-retailer-import.md)
+- [Matching across retailers](docs/devlogs/008-product-matching.md)
 - [Roadmap](docs/roadmap.md)
 - [Release history](CHANGELOG.md)
 - [Devlog template](docs/devlogs/template.md)

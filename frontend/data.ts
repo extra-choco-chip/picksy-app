@@ -293,6 +293,13 @@ export const fields = [
   "style",
   "material",
 ] as const;
+export function queryLimit(query: string) {
+  return +(
+    query
+      .replaceAll(",", "")
+      .match(/(?:under|below|upto|up to|₹)\s*₹?\s*(\d+)/i)?.[1] || Infinity
+  );
+}
 export function search(query: string, f: Filters, mode: string, w: number[]) {
   const q = query
     .toLowerCase()
@@ -301,10 +308,7 @@ export function search(query: string, f: Filters, mode: string, w: number[]) {
     .replace(/\bdress\b/g, "dresses")
     .replace(/\bpants?\b/g, "trousers")
     .replace(/\bcream\b/g, "ivory");
-  const max = Math.min(
-    +f.budget || Infinity,
-    +(q.match(/(?:under|below|upto|up to|₹)\s*₹?\s*(\d+)/)?.[1] || Infinity),
-  );
+  const max = Math.min(+f.budget || Infinity, queryLimit(q));
   const words = q
     .split(/\s+/)
     .filter((x) =>

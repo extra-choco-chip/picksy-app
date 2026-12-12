@@ -591,3 +591,16 @@ body:has(.filterSheet[open]) {
     min-width: 0;
   }
 }
+.whyMatch {
+  color: var(--wine);
+  font-size: 13px;
+  line-height: 1.45;
+}
+.whyMatch summary {
+  cursor: pointer;
+  padding: 10px 0;
+}
+.whyMatch p {
+  margin: 0;
+  color: #584b48;
+}

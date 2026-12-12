@@ -1,0 +1,7 @@
+[
+  {"retailer":"Demo Boutique","sku":"A1","manufacturerCode":"DEMO-SQ-01","name":"Long sleeve top","brand":"Sassafras","colour":"Burgundy","material":"Cotton","category":"Tops"},
+  {"retailer":"Demo Studio","sku":"A1","name":"Fitted square-neck top","brand":"Studio","colour":"Red","category":"Tops"},
+  {"retailer":"Demo Boutique","sku":"A2","name":"Evening scarf","style":"Going out"},
+  {"retailer":"Demo Boutique","sku":"A3","manufacturerCode":"DEMO-SQ-01","brand":"SASSAFRAS","category":"Tops","material":"Cotton","colour":"Black"},
+  {"retailer":"Demo Boutique","sku":"A4","name":"Backpack","category":"Bags"}
+]
