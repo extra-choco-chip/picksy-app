@@ -1,3 +1,7 @@
+import { Tracking, productNames } from "./Tracking";
+import { reconcile, emptyInbox } from "./monitoring";
+import { useContext, useEffect } from "react";
+import { search } from "./data";
 import { useState } from "react";
 import { modes, initial, type Filters } from "./data";
 export const toggle = <T>(a: T[], x: T) =>
@@ -18,6 +22,7 @@ const defaults = {
     "High-rise wide-leg jeans · Price dropped to ₹2,299",
   ],
   read: false,
+  inbox: emptyInbox(),
 };
 
 export type Shopper = typeof defaults;
@@ -33,10 +38,41 @@ export function useShopper() {
       return defaults;
     }
   });
+  const { history } = useContext(Tracking);
+  useEffect(() => {
+    if (!history) return;
+    const matches = Object.fromEntries(
+      shopper.queries.map((key) => {
+        const [q, f] = JSON.parse(key);
+        return [
+          key,
+          search(q, f, shopper.mode, shopper.weights).map((r) => r.p.id),
+        ];
+      }),
+    );
+    const { inbox, added } = reconcile(
+      shopper.inbox,
+      history,
+      shopper,
+      matches,
+      (id) => productNames.get(id) ?? "Saved style",
+    );
+    if (JSON.stringify(inbox) !== JSON.stringify(shopper.inbox))
+      patch({ inbox, ...(added ? { read: false } : {}) });
+  }, [history, shopper.alerts, shopper.queries, shopper.notify]);
   function patch(changes: Partial<Shopper>) {
     const next = { ...shopper, ...changes };
     setShopper(next);
     localStorage.setItem("picksy", JSON.stringify(next));
   }
-  return { shopper, patch };
+  return {
+    shopper: history
+      ? {
+          ...shopper,
+          updates: shopper.inbox.messages,
+          read: !shopper.inbox.messages.length || shopper.read,
+        }
+      : shopper,
+    patch,
+  };
 }

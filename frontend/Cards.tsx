@@ -1,3 +1,4 @@
+import { Tracking, RecordedHistory } from "./Tracking";
 import React from "react";
 import { Heart, TrendingDown } from "lucide-react";
 import { money, guidance, type Item } from "./data";
@@ -63,6 +64,7 @@ export function Grid({
   );
 }
 export function History({ p, size }: { p: Item; size: string }) {
+  const { history } = React.useContext(Tracking);
   const [days, D] = React.useState(60);
   const { values, avg, low, current, difference } = guidance(p, size, days);
   return (
@@ -81,51 +83,61 @@ export function History({ p, size }: { p: Item; size: string }) {
           ))}
         </select>
       </div>
-      <small>Lowest prices across all sizes and stores</small>
-      <svg
-        viewBox="0 0 360 78"
-        width="100%"
-        role="img"
-        aria-label={values.map(money).join(", ")}
-      >
-        <polyline
-          stroke="currentColor"
-          strokeWidth="2"
-          fill="none"
-          points={values
-            .map(
-              (v, i) =>
-                (i * 360) / (values.length - 1) + "," + (75 - (v - low) * 0.22),
-            )
-            .join(" ")}
-        />
-      </svg>
-      <div className="row">
-        <small>Low {money(low)}</small>
-        <small>Average {money(avg)}</small>
-        <small>Any size {money(p.price)}</small>
-      </div>
-      {difference === null || current === undefined ? (
-        <p>
-          Size {size} is sold out. Set a restock alert to hear when it returns.
-        </p>
+      {history ? (
+        <RecordedHistory history={history} id={p.id} size={size} days={days} />
       ) : (
-        <p>
-          <b>
-            {difference < 0
-              ? "Good time to buy"
-              : difference > 0
-                ? "Consider waiting"
-                : "At the average price"}
-          </b>
-          <br />
-          {size ? "Size " + size : "The lowest offer"} costs {money(current)},{" "}
-          {difference === 0
-            ? "equal to"
-            : money(Math.abs(difference)) +
-              (difference < 0 ? " below" : " above")}{" "}
-          the {days}-day average across all sizes.
-        </p>
+        <>
+          <small>Simulated prices across all sizes and stores</small>
+          <svg
+            viewBox="0 0 360 78"
+            width="100%"
+            role="img"
+            aria-label={values.map(money).join(", ")}
+          >
+            <polyline
+              stroke="currentColor"
+              strokeWidth="2"
+              fill="none"
+              points={values
+                .map(
+                  (v, i) =>
+                    (i * 360) / (values.length - 1) +
+                    "," +
+                    (75 - (v - low) * 0.22),
+                )
+                .join(" ")}
+            />
+          </svg>
+          <div className="row">
+            <small>Low {money(low)}</small>
+            <small>Average {money(avg)}</small>
+            <small>Any size {money(p.price)}</small>
+          </div>
+          {difference === null || current === undefined ? (
+            <p>
+              Size {size} is sold out. Set a restock alert to hear when it
+              returns.
+            </p>
+          ) : (
+            <p>
+              <b>
+                {difference < 0
+                  ? "Good time to buy"
+                  : difference > 0
+                    ? "Consider waiting"
+                    : "At the average price"}
+              </b>
+              <br />
+              {size ? "Size " + size : "The lowest offer"} costs{" "}
+              {money(current)},{" "}
+              {difference === 0
+                ? "equal to"
+                : money(Math.abs(difference)) +
+                  (difference < 0 ? " below" : " above")}{" "}
+              the {days}-day average across all sizes.
+            </p>
+          )}
+        </>
       )}
     </section>
   );

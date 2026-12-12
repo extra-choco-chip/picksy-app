@@ -1,11 +1,10 @@
 /// <reference types="vite/client" />
 
-import { loadCatalogue } from "./catalogue";
+import { Tracking, CatalogueProvider } from "./Tracking";
 import React, { useState } from "react";
 import { createRoot } from "react-dom/client";
 import { X } from "lucide-react";
 import {
-  products,
   productById,
   parseQuery,
   search,
@@ -25,6 +24,7 @@ import { Saved } from "./screens/Saved";
 import { Profile } from "./screens/Profile";
 import { ProductDetail } from "./screens/ProductDetail";
 function App() {
+  const tracking = React.useContext(Tracking);
   const { shopper, patch } = useShopper();
   const { rank, custom } = useRanking(shopper, patch);
   const [page, setPage] = useState("Home"),
@@ -133,6 +133,11 @@ function App() {
         setTab={setTab}
       />{" "}
       <main className="wrap">
+        {tracking.status.includes("again") && (
+          <button className="back" onClick={tracking.refresh}>
+            Showing last known prices. {tracking.status}
+          </button>
+        )}
         {p ? (
           <ProductDetail
             key={p.id}
@@ -278,8 +283,10 @@ function App() {
                     Save alert
                   </button>
                   <p>
-                    Choose up to {money(active?.cost ?? 0)}. Try a simulated
-                    drop in Saved → Updates.
+                    Choose up to {money(active?.cost ?? 0)}.{" "}
+                    {tracking.history
+                      ? "See price changes in Saved → Updates."
+                      : "Try a simulated drop in Saved → Updates."}
                   </p>
                 </>
               )
@@ -291,29 +298,12 @@ function App() {
   );
 }
 const root = createRoot(document.getElementById("root")!);
-async function start() {
-  if (import.meta.env.MODE === "api") {
-    root.render(
-      <main className="wrap" role="status">
-        Loading styles…
-      </main>,
-    );
-    try {
-      const catalogue = await loadCatalogue(products);
-      // Install the validated snapshot once, before any screen reads it.
-      products.splice(0, products.length, ...catalogue);
-    } catch {
-      root.render(
-        <main className="wrap">
-          <h1>We couldn’t load the catalogue.</h1>
-          <button className="primary" onClick={start}>
-            Try again
-          </button>
-        </main>,
-      );
-      return;
-    }
-  }
-  root.render(<App />);
-}
-void start();
+root.render(
+  import.meta.env.MODE === "api" ? (
+    <CatalogueProvider>
+      <App />
+    </CatalogueProvider>
+  ) : (
+    <App />
+  ),
+);
