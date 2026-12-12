@@ -1,0 +1,25 @@
+{
+  "name": "picksy",
+  "version": "0.1.0",
+  "description": "",
+  "scripts": {
+    "test": "node --test search.test.mjs",
+    "build": "vite build",
+    "dev": "vite",
+    "check": "tsc --noEmit --jsx react-jsx --moduleResolution bundler --module esnext --target es2022 --skipLibCheck main.tsx Cards.tsx"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "module",
+  "dependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "lucide-react": "^1.90.0",
+    "prettier": "^3.10.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2"
+  },
+  "private": true
+}
