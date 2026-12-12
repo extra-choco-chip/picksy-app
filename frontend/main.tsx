@@ -1,4 +1,5 @@
 /// <reference types="vite/client" />
+
 import { loadCatalogue } from "./catalogue";
 import React, { useState } from "react";
 import { createRoot } from "react-dom/client";
@@ -6,6 +7,7 @@ import { X } from "lucide-react";
 import {
   products,
   productById,
+  parseQuery,
   search,
   cleanFilters,
   money,
@@ -61,7 +63,11 @@ function App() {
   }
   function open(i: number) {
     setId(i);
-    setSize(filters.size || shopper.size);
+    setSize(
+      page === "Search"
+        ? filters.size || parseQuery(query).size || shopper.size
+        : shopper.size,
+    );
     top();
     history.replaceState(null, "", "#" + i);
   }

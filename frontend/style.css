@@ -604,3 +604,17 @@ body:has(.filterSheet[open]) {
   margin: 0;
   color: #584b48;
 }
+.interpretation {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #584b48;
+  margin-top: 18px;
+}
+.interpretation p {
+  margin: 5px 0;
+}
+.interpretation b {
+  display: inline-block;
+  color: var(--wine);
+  min-width: 82px;
+}

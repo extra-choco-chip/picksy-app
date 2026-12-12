@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Interpret shopping preferences separately from size, retailer and budget constraints. Explain personalised picks.
+
 - Review candidate identities and expand recommendations to see shared design details.
 
 - Preview and apply retailer CSV updates with a reviewed SKU mapping and transactional rollback.

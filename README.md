@@ -28,6 +28,8 @@ The catalogue, offers, ratings and price histories are illustrative. Product ima
 
 ## Development
 
+Explore the [search examples and ranking rules](docs/search.md).
+
 For persistent sample inventory, follow the [PostgreSQL setup guide](docs/postgresql.md).
 Try the [CSV importer](docs/retailer-import.md) with synthetic price and stock updates.
 Review [cross-retailer matches](docs/product-matching.md) with `npm run match` from frontend.
@@ -52,6 +54,7 @@ Start with [catalogue and ranking](frontend/data.ts), [shopping screens](fronten
 - [PostgreSQL and sold-out listings](docs/devlogs/006-postgresql.md)
 - [Retailer import experiment](docs/devlogs/007-retailer-import.md)
 - [Matching across retailers](docs/devlogs/008-product-matching.md)
+- [Understanding shopping preferences](docs/devlogs/009-search-intent.md)
 - [Roadmap](docs/roadmap.md)
 - [Release history](CHANGELOG.md)
 - [Devlog template](docs/devlogs/template.md)

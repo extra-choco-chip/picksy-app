@@ -1,3 +1,4 @@
+import { festExample } from "../intent";
 import React from "react";
 import { Search, Camera } from "lucide-react";
 import { products } from "../data";
@@ -29,6 +30,7 @@ export function SearchBar({ draft, setDraft, run, setModal }: Props) {
       />
       <datalist id="ideas">
         {[
+          festExample,
           "Burgundy square neck top under ₹1,200",
           "Black wide-leg trousers for college",
           ...products.map((x) => x.colour + " " + x.name),

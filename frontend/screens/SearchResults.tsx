@@ -1,6 +1,6 @@
 import { alternatives } from "../matching";
-import { queryLimit } from "../data";
-import { modes } from "../data";
+
+import { modes, parseQuery } from "../data";
 import React from "react";
 import { SearchFilters } from "../SearchFilters";
 import { toggle } from "../useShopper";
@@ -43,15 +43,25 @@ export function SearchResults({
   rank,
   custom,
 }: Props) {
+  const intent = parseQuery(query);
   const hits = search(query, filters, shopper.mode, shopper.weights);
   const related =
     query && hits.length > 0 && hits.length < 5
       ? alternatives(
           hits[0].p,
-          search("", filters, shopper.mode, shopper.weights).filter(
+          search(
+            "",
+            {
+              ...filters,
+              retailer: filters.retailer || intent.store || "",
+              size: filters.size || intent.size || "",
+            },
+            shopper.mode,
+            shopper.weights,
+          ).filter(
             (r) =>
               !hits.some((h) => h.p.id === r.p.id) &&
-              r.offer.cost <= queryLimit(query),
+              r.offer.cost <= intent.limit,
           ),
         )
       : [];
@@ -84,6 +94,7 @@ export function SearchResults({
       {!query && (
         <div className="chips flex">
           {[
+            "College fest under ₹1,500",
             "Burgundy fitted top under ₹1,200",
             "Black wide-leg trousers for college",
             "Coquette",
@@ -112,12 +123,30 @@ export function SearchResults({
         </button>
       </SearchFilters>
       {custom}
-      <h2>
+      {query && intent.understood && (
+        <div className="interpretation">
+          {intent.requirements.length > 0 && (
+            <p>
+              <b>Required</b> {intent.requirements.join(" · ")}
+            </p>
+          )}
+          {intent.preferences.length > 0 && (
+            <p>
+              <b>Preferred</b> {intent.preferences.join(" · ")}
+            </p>
+          )}
+        </div>
+      )}
+      <h2 aria-live="polite">
         {hits.length} {hits.length === 1 ? "style" : "styles"}{" "}
-        {query && "for “" + query + "”"}
+        {query && query.length < 40 && "for “" + query + "”"}
       </h2>
       {!hits.length ? (
-        Object.keys(filters).length ? (
+        !intent.understood ? (
+          <p>
+            Try a category, colour or occasion, like “maroon top for a party”.
+          </p>
+        ) : Object.keys(filters).length ? (
           <p>Try removing a filter to see more styles.</p>
         ) : (
           <button className="pill" onClick={() => run("")}>
@@ -130,20 +159,18 @@ export function SearchResults({
           items={hits.map((r, i) => ({
             ...r,
             label:
-              r.match < 100
-                ? "Similar style"
-                : i === 0
-                  ? [
-                      "Best overall value",
-                      "Lowest price",
-                      "Best quality",
-                      "Top rated",
-                      "Closest match",
-                      "Your top pick",
-                    ][modes.indexOf(shopper.mode)]
-                  : r.p.offers.length > 1
-                    ? "Same item · " + r.p.offers.length + " stores"
-                    : "",
+              i === 0
+                ? [
+                    "Best overall value",
+                    "Lowest price",
+                    "Best quality",
+                    "Top rated",
+                    "Closest match",
+                    "Your top pick",
+                  ][modes.indexOf(shopper.mode)]
+                : r.p.offers.length > 1
+                  ? "Same item · " + r.p.offers.length + " stores"
+                  : "",
           }))}
         />
       )}
