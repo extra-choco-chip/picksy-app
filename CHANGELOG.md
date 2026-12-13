@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Return from products with browser Back, dismiss dialogs with Escape and keep shopping when browser storage fails.
 - Compare a local photo with catalogue images and filter the visually closest styles by size, store and budget.
 - Track observed prices by size and catch up on price drops, restocks and new saved-search matches in the browser.
 

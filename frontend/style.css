@@ -315,15 +315,14 @@ section select {
   width: auto;
   margin: 0;
 }
-.shade {
-  position: fixed;
-  inset: 0;
+.popup::backdrop {
   background: #26141b66;
-  display: grid;
-  place-items: center;
-  z-index: 5;
 }
-[role="dialog"],
+.popup {
+  border: 0;
+  color: inherit;
+}
+.popup,
 .profile {
   background: #fffcf8;
   padding: 24px;
