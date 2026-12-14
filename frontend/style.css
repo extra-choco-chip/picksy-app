@@ -676,3 +676,11 @@ body:has(.filterSheet[open]) {
 .wishlist .flex {
   flex-wrap: wrap;
 }
+.scan {
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+.scan .flex {
+  margin: 10px 0;
+}

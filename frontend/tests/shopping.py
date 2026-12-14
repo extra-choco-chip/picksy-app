@@ -103,6 +103,43 @@ def wishlist(browser, url, width):
     print(f"Wishlist passed at {width}px")
 
 
+def screenshot_import(browser, url, width):
+    page = browser.new_page(viewport={"width": 800, "height": 440})
+    price = '₹1,299' if width == 360 else 'INR 1,299'
+    page.set_content(f'<body style="font:40px/2 Arial;padding:25px">ZARA<br>Black Midi Dress<br>{price}<br>Size: S M L</body>')
+    image = page.screenshot()
+    page.set_viewport_size({"width": width, "height": 820})
+    requests = []
+    page.on("request", lambda r: requests.append((r.url, r.method)))
+    page.goto(url)
+    page.locator("nav").get_by_text("Saved").click()
+    page.get_by_role("button", name="Wishlist").click()
+    page.get_by_label("Import screenshot").set_input_files(
+        {"name": "sample.png", "mimeType": "image/png", "buffer": image}
+    )
+    expect(page.get_by_label("Item name")).to_have_value("Black Midi Dress", timeout=30000)
+    expect(page.get_by_label("Brand or store")).to_have_value("ZARA")
+    if page.get_by_text("Use ₹1299", exact=True).count():
+        expect(page.get_by_label("Price (₹)")).to_have_value("")
+        page.get_by_text("Use ₹1299", exact=True).click()
+    expect(page.get_by_label("Price (₹)")).to_have_value("1299")
+    expect(page.locator(".wishGrid article")).to_have_count(0)
+    page.get_by_role("button", name="M", exact=True).click()
+    page.get_by_label("Price (₹)").fill("1199")
+    page.get_by_text("Save item", exact=True).click()
+    page.reload()
+    page.locator("nav").get_by_text("Saved").click()
+    page.get_by_role("button", name="Wishlist").click()
+    card = page.locator(".wishGrid article")
+    expect(card).to_contain_text("₹1,199")
+    expect(card).to_contain_text("Size M")
+    assert not card.locator("a").count()
+    assert all(path.startswith(url) and method == "GET" for path, method in requests)
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.close()
+    print(f"Screenshot passed at {width}px")
+
+
 if __name__ == "__main__":
     dist = Path(__file__).resolve().parents[1] / "dist"
     assert (dist / "index.html").exists(), "Run npm run build first"
@@ -111,6 +148,7 @@ if __name__ == "__main__":
         Thread(target=server.serve_forever, daemon=True).start()
         browser = pw.chromium.launch(executable_path=os.getenv("CHROMIUM_PATH"))
         for width in (360, 1280):
+            screenshot_import(browser, f"http://127.0.0.1:{server.server_port}/", width)
             wishlist(browser, f"http://127.0.0.1:{server.server_port}/", width)
             for blocked in (False, True):
                 shopping(browser, f"http://127.0.0.1:{server.server_port}/", width, blocked)
