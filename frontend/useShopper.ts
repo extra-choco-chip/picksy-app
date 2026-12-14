@@ -28,6 +28,7 @@ const defaults = {
 export type Shopper = typeof defaults;
 export type Patch = (changes: Partial<Shopper>) => void;
 export function useShopper() {
+  const [temporary, setTemporary] = useState(false);
   const [shopper, setShopper] = useState<Shopper>(() => {
     try {
       return {
@@ -63,9 +64,15 @@ export function useShopper() {
   function patch(changes: Partial<Shopper>) {
     const next = { ...shopper, ...changes };
     setShopper(next);
-    localStorage.setItem("picksy", JSON.stringify(next));
+    try {
+      localStorage.setItem("picksy", JSON.stringify(next));
+      setTemporary(false);
+    } catch {
+      setTemporary(true);
+    }
   }
   return {
+    temporary,
     shopper: history
       ? {
           ...shopper,

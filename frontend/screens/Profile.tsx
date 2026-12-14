@@ -5,6 +5,7 @@ import { sizes, stores } from "../data";
 import type { RunSearch } from "./types";
 import type { Shopper, Patch } from "../useShopper";
 type Props = {
+  temporary: boolean;
   shopper: Shopper;
   patch: Patch;
   rank: React.ReactNode;
@@ -12,7 +13,15 @@ type Props = {
   go: (value: string) => void;
   run: RunSearch;
 };
-export function Profile({ shopper, patch, rank, custom, go, run }: Props) {
+export function Profile({
+  temporary,
+  shopper,
+  patch,
+  rank,
+  custom,
+  go,
+  run,
+}: Props) {
   return (
     <div className="profile">
       <button className="back" onClick={() => go("Home")}>
@@ -62,7 +71,13 @@ export function Profile({ shopper, patch, rank, custom, go, run }: Props) {
       >
         Shop my preferences
       </button>
-      <p>Changes save automatically on this device.</p>
+      {!temporary && (
+        <p>
+          Picksy saves your preferences, favourites, searches and alerts in this
+          browser. Clear site data to remove them. Search photos stay in memory
+          until you leave the search or reload.
+        </p>
+      )}
     </div>
   );
 }

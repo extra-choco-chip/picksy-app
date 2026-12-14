@@ -27,7 +27,7 @@ import { Profile } from "./screens/Profile";
 import { ProductDetail } from "./screens/ProductDetail";
 function App() {
   const tracking = React.useContext(Tracking);
-  const { shopper, patch } = useShopper();
+  const { shopper, patch, temporary } = useShopper();
   const { rank, custom } = useRanking(shopper, patch);
   const [page, setPage] = useState("Home"),
     [id, setId] = useState<number | null>(() =>
@@ -46,15 +46,40 @@ function App() {
     [tab, setTab] = useState("Products"),
     [limit, setLimit] = useState(8);
   const p = id === null ? null : productById(id);
+  const dialog = React.useRef<HTMLDialogElement>(null);
+  React.useLayoutEffect(() => {
+    if (!modal) return;
+    const element = dialog.current!;
+    const trigger = document.activeElement;
+    element.showModal();
+    return () => {
+      element.close();
+      if (trigger instanceof HTMLElement)
+        trigger.focus({ preventScroll: true });
+    };
+  }, [modal]);
+  React.useEffect(() => {
+    function restore() {
+      const key = location.hash.slice(1);
+      setId(/^\d+$/.test(key) && productById(+key) ? +key : null);
+      setModal("");
+    }
+    window.addEventListener("popstate", restore);
+    return () => window.removeEventListener("popstate", restore);
+  }, []);
   function top() {
     window.scrollTo(0, 0);
     setModal("");
   }
   function go(dest: string) {
+    if (id !== null && dest === page && history.state?.picksyDetail) {
+      history.back();
+      return;
+    }
     setPage(dest);
     if (dest !== "Search") setPhoto(undefined);
     setId(null);
-    history.replaceState(null, "", location.pathname);
+    history.replaceState(null, "", location.pathname + location.search);
     top();
   }
   function run(s: string, f: Filters = {}, img?: Photo) {
@@ -72,7 +97,8 @@ function App() {
         : shopper.size,
     );
     top();
-    history.replaceState(null, "", "#" + i);
+    if (id === null) history.pushState({ picksyDetail: true }, "", "#" + i);
+    else history.replaceState(history.state, "", "#" + i);
   }
   function save(i: number) {
     patch({ saved: toggle(shopper.saved, i) });
@@ -136,6 +162,12 @@ function App() {
         setTab={setTab}
       />{" "}
       <main className="wrap">
+        {temporary && (
+          <p role="status">
+            Browser storage is unavailable. Changes will last only until you
+            reload this tab.
+          </p>
+        )}
         {tracking.status.includes("again") && (
           <button className="back" onClick={tracking.refresh}>
             Showing last known prices. {tracking.status}
@@ -196,6 +228,7 @@ function App() {
           />
         ) : (
           <Profile
+            temporary={temporary}
             shopper={shopper}
             patch={patch}
             rank={rank}
@@ -210,10 +243,29 @@ function App() {
         </footer>
       </main>
       {modal && (
-        <div className="shade" onClick={() => setModal("")}>
-          <div role="dialog" onClick={(e) => e.stopPropagation()}>
+        <dialog
+          ref={dialog}
+          className="popup"
+          aria-labelledby="popup-title"
+          onCancel={(e) => {
+            e.preventDefault();
+            setModal("");
+          }}
+          onClick={(e) => {
+            if (e.target !== e.currentTarget) return;
+            const box = e.currentTarget.getBoundingClientRect();
+            if (
+              e.clientX < box.left ||
+              e.clientX > box.right ||
+              e.clientY < box.top ||
+              e.clientY > box.bottom
+            )
+              setModal("");
+          }}
+        >
+          <div>
             <div className="row">
-              <h2>{modal}</h2>
+              <h2 id="popup-title">{modal}</h2>
               <button aria-label="Close" onClick={() => setModal("")}>
                 <X />
               </button>
@@ -223,6 +275,7 @@ function App() {
             ) : modal === "Share" ? (
               <>
                 <input
+                  aria-label="Product link"
                   readOnly
                   value={location.href}
                   onFocus={(e) => e.target.select()}
@@ -282,7 +335,7 @@ function App() {
               )
             )}
           </div>
-        </div>
+        </dialog>
       )}
     </>
   );

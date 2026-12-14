@@ -101,6 +101,7 @@ export function ProductDetail({
             {sizes.map((x) => (
               <button
                 key={x}
+                aria-pressed={size === x}
                 className={size === x ? "pill on" : "pill"}
                 onClick={() => setSize(x === size ? "" : x)}
               >
@@ -171,7 +172,12 @@ export function ProductDetail({
               {size && !o.sizes.includes(size) ? (
                 "Sold out"
               ) : (
-                <a href={o.url} target="_blank" rel="noreferrer">
+                <a
+                  aria-label={"Visit " + o.store + " homepage in a new tab"}
+                  href={o.url}
+                  target="_blank"
+                  rel="noreferrer"
+                >
                   Visit <ExternalLink size={15} />
                 </a>
               )}

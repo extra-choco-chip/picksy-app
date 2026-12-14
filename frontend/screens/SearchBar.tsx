@@ -23,6 +23,7 @@ export function SearchBar({ draft, setDraft, run, setModal }: Props) {
       </button>
       <input
         type="search"
+        aria-label="Search styles"
         list="ideas"
         placeholder="Search for styles, brands or a look..."
         value={draft}
