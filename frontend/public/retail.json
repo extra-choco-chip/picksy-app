@@ -1,0 +1,42 @@
+[
+  {
+    "store": "AJIO",
+    "sku": "443082858_black",
+    "name": "Avaasa black geometric kurta",
+    "price": 422,
+    "url": "https://www.ajio.com/avaasa-mix-n-match-women-geometric-print-straight-kurta/p/443082858_black",
+    "reviewed": "2026-12-14",
+    "source": "indexed",
+    "sizes": null
+  },
+  {
+    "store": "H&M India",
+    "sku": "1134781001",
+    "name": "White cotton shirt",
+    "price": 799,
+    "url": "https://www2.hm.com/en_in/productpage.1134781001.html",
+    "reviewed": "2026-12-14",
+    "source": "indexed",
+    "sizes": null
+  },
+  {
+    "store": "H&M India",
+    "sku": "1150470001",
+    "name": "Black ribbed T-shirt",
+    "price": 499,
+    "url": "https://www2.hm.com/en_in/productpage.1150470001.html",
+    "reviewed": "2026-12-14",
+    "source": "indexed",
+    "sizes": null
+  },
+  {
+    "store": "H&M India",
+    "sku": "1293300003",
+    "name": "Blue wide-leg high-rise jeans",
+    "price": 1199,
+    "url": "https://www2.hm.com/en_in/productpage.1293300003.html",
+    "reviewed": "2026-12-14",
+    "source": "indexed",
+    "sizes": null
+  }
+]
