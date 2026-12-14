@@ -617,3 +617,30 @@ body:has(.filterSheet[open]) {
   color: var(--wine);
   min-width: 82px;
 }
+.retail {
+  margin: 26px 0;
+  padding: 20px;
+  background: #f6ede7;
+  border-radius: 20px;
+}
+.retail h2 {
+  margin: 0;
+}
+.retailList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr));
+  gap: 12px;
+}
+.retailList a {
+  display: grid;
+  padding: 16px;
+  background: #fffcf8;
+  border-radius: 14px;
+  overflow-wrap: anywhere;
+}
+.retailList a:hover b {
+  text-decoration: underline;
+}
+.retailList small {
+  color: var(--wine);
+}

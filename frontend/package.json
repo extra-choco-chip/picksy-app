@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "description": "",
   "scripts": {
-    "test": "node --test search.test.mjs matching/matching.test.mjs intent.test.mjs monitoring.test.mjs visual.test.mjs",
+    "test": "node --test search.test.mjs matching/matching.test.mjs intent.test.mjs monitoring.test.mjs visual.test.mjs retail.test.mjs",
     "build": "vite build",
     "dev": "vite",
     "check": "tsc --noEmit --allowImportingTsExtensions --jsx react-jsx --moduleResolution bundler --module esnext --target es2022 --skipLibCheck main.tsx Cards.tsx",

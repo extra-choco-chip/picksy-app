@@ -20,12 +20,15 @@ Open the local URL Vite prints. Search for **burgundy fitted top under ₹1,200*
 
 ## What works in the prototype
 
+Use **Retailer finds** on Home to search four [reviewed product links](docs/retailer-pilot.md) from H&M India and AJIO. Prices are historical. The rest of the shopping flow uses sample data.
+
 - Browse 16 sample garments across 11 retailers and compare offers by size, price, delivery and returns.
 - Search by keywords, filter results and adjust ranking weights.
 - Explore price history, save searches and simulate price drops and restocks.
 
-The catalogue, offers, ratings and price histories are illustrative. Product images are AI-generated. [Image search](docs/devlogs/011-image-search.md) compares colour, layout and texture in your browser. Try the camera button with a centred garment photo and refine the results with Filters. Retailer links open homepages. Preferences and saved items live in browser storage. The optional [Go catalogue API](docs/catalogue-api.md) serves a sample snapshot. With PostgreSQL connected, [price monitoring](docs/price-monitoring.md) uses imported observations and checks for changes while Picksy is open.
+The demo catalogue, offers, ratings and price histories are illustrative. Product images are AI-generated. [Image search](docs/devlogs/011-image-search.md) compares colour, layout and texture in your browser. Try the camera button with a centred garment photo and refine the results with Filters. Retailer links open homepages. Preferences and saved items live in browser storage. The optional [Go catalogue API](docs/catalogue-api.md) serves a sample snapshot. With PostgreSQL connected, [price monitoring](docs/price-monitoring.md) uses imported observations and checks for changes while Picksy is open.
 - [Preparing the MVP for review](docs/devlogs/012-release-review.md)
+- [The first real retailer listings](docs/devlogs/013-retailer-pilot.md)
 - [Release checklist and browser tests](docs/release-review.md)
 
 ## Development
@@ -60,6 +63,7 @@ Start with [catalogue and ranking](frontend/data.ts), [shopping screens](fronten
 - [Building price and restock alerts](docs/devlogs/010-price-monitoring.md)
 - [From sample tops to visual search](docs/devlogs/011-image-search.md)
 - [Preparing the MVP for review](docs/devlogs/012-release-review.md)
+- [The first real retailer listings](docs/devlogs/013-retailer-pilot.md)
 - [Release checklist and browser tests](docs/release-review.md)
 - [Roadmap](docs/roadmap.md)
 - [Release history](CHANGELOG.md)

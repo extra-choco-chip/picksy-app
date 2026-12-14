@@ -1,3 +1,4 @@
+import { Retail } from "../Retail";
 import { Tracking } from "../Tracking";
 import { recommend } from "../intent";
 import React from "react";
@@ -67,6 +68,8 @@ export function Home({
           </button>
         </div>
       </div>
+      <Retail />
+      <h2>Explore the demo catalogue</h2>
       <div className="chips flex">
         {cats.map((x) => (
           <button
