@@ -1,3 +1,4 @@
+import { Wishlist } from "../Wishlist";
 import { Tracking } from "../Tracking";
 import { toggle } from "../useShopper";
 import React from "react";
@@ -31,7 +32,7 @@ export function Saved({
     <>
       <h1>Saved</h1>
       <div className="chips flex">
-        {["Products", "Searches", "Alerts", "Updates"].map((x) => (
+        {["Products", "Wishlist", "Searches", "Alerts", "Updates"].map((x) => (
           <button
             className={x === tab ? "pill on" : "pill"}
             key={x}
@@ -44,7 +45,12 @@ export function Saved({
           </button>
         ))}
       </div>
-      {tab === "Products" ? (
+      {tab === "Wishlist" ? (
+        <Wishlist
+          items={shopper.wishlist}
+          update={(wishlist) => patch({ wishlist })}
+        />
+      ) : tab === "Products" ? (
         shopper.saved.length ? (
           <>
             {shopper.saved.some((i) => !productById(i)) && (

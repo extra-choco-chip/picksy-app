@@ -647,3 +647,32 @@ body:has(.filterSheet[open]) {
 .retail .flex {
   flex-wrap: wrap;
 }
+.wishForm,
+.wishGrid article {
+  padding: 20px;
+  border-radius: 18px;
+  background: #f6ede7;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.wishForm {
+  max-width: 650px;
+}
+.wishPair,
+.wishGrid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.wishGrid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 255px), 1fr));
+}
+.wishGrid a {
+  display: inline;
+  text-decoration: underline;
+  color: var(--wine);
+}
+.wishlist .row,
+.wishlist .flex {
+  flex-wrap: wrap;
+}

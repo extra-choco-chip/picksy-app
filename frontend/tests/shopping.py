@@ -67,6 +67,42 @@ def shopping(browser, url, width, blocked):
     print(f"Passed at {width}px with writes blocked = {blocked}")
 
 
+def wishlist(browser, url, width):
+    page = browser.new_page(viewport={"width": width, "height": 844})
+    page.set_default_timeout(4000)
+    external = []
+    page.on("request", lambda r: external.append(r.url) if not r.url.startswith(url) else None)
+
+    def show():
+        page.goto(url)
+        page.locator("nav").get_by_text("Saved").click()
+        page.get_by_role("button", name="Wishlist").click()
+
+    show()
+    for name, price in [("Dress", "900"), ("Shirt", "1200")]:
+        page.get_by_label("Product link").fill(f"https://{name}.example/item")
+        page.get_by_label("Item name").fill(name)
+        page.get_by_label("Price (₹)").fill(price)
+        page.get_by_label("Size", exact=True).fill("M")
+        page.get_by_label("Notes").fill("Try this")
+        page.get_by_text("Save link", exact=True).click()
+    show()
+    cards = page.locator(".wishGrid article")
+    expect(cards).to_have_count(2)
+    page.get_by_text("Lowest price first").click()
+    expect(cards.first).to_contain_text("Dress")
+    cards.first.get_by_text("Edit").click()
+    page.get_by_label("Price (₹)").fill("1500")
+    page.get_by_text("Save changes").click()
+    expect(cards.first).to_contain_text("Shirt")
+    cards.first.get_by_text("Remove link").click()
+    expect(cards).to_have_count(1)
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    assert not external, external
+    page.close()
+    print(f"Wishlist passed at {width}px")
+
+
 if __name__ == "__main__":
     dist = Path(__file__).resolve().parents[1] / "dist"
     assert (dist / "index.html").exists(), "Run npm run build first"
@@ -75,6 +111,7 @@ if __name__ == "__main__":
         Thread(target=server.serve_forever, daemon=True).start()
         browser = pw.chromium.launch(executable_path=os.getenv("CHROMIUM_PATH"))
         for width in (360, 1280):
+            wishlist(browser, f"http://127.0.0.1:{server.server_port}/", width)
             for blocked in (False, True):
                 shopping(browser, f"http://127.0.0.1:{server.server_port}/", width, blocked)
         browser.close()
