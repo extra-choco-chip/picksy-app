@@ -1,5 +1,12 @@
+import { Screenshot } from "./Screenshot";
 import React, { useState } from "react";
-import { blankWish, saveWish, comparePrices, type Wish } from "./wishlist";
+import {
+  wishKey,
+  blankWish,
+  saveWish,
+  comparePrices,
+  type Wish,
+} from "./wishlist";
 import { money } from "./data";
 export function Wishlist({
   items,
@@ -8,12 +15,14 @@ export function Wishlist({
   items: Wish[];
   update: (items: Wish[]) => void;
 }) {
+  const [scan, setScan] = useState(0);
   const [draft, setDraft] = useState(blankWish);
   const [editing, setEditing] = useState("");
   const [error, setError] = useState("");
   const [sorted, setSorted] = useState(false);
   const field = React.useRef<HTMLInputElement>(null);
   function reset() {
+    setScan((n) => n + 1);
     setEditing("");
     setDraft(blankWish);
     setError("");
@@ -22,8 +31,8 @@ export function Wishlist({
     <section className="wishlist">
       <h2>Universal wishlist</h2>
       <p>
-        Paste a public product link from any store. Your details stay in this
-        browser. Prices are entered by you and won’t refresh automatically.
+        Import a screenshot or paste a public product link. Saved details stay
+        in this browser. Prices won’t refresh automatically.
       </p>
       <form
         className="wishForm"
@@ -41,11 +50,16 @@ export function Wishlist({
           }
         }}
       >
+        {!editing && (
+          <Screenshot
+            key={scan}
+            apply={(patch) => setDraft((old) => ({ ...old, ...patch }))}
+          />
+        )}
         <label>
-          Product link
+          Product link (optional)
           <input
             ref={field}
-            required
             type="url"
             placeholder="https://"
             maxLength={4096}
@@ -59,6 +73,14 @@ export function Wishlist({
             maxLength={120}
             value={draft.title}
             onChange={(e) => setDraft({ ...draft, title: e.target.value })}
+          />
+        </label>
+        <label>
+          Brand or store
+          <input
+            maxLength={64}
+            value={draft.brand ?? ""}
+            onChange={(e) => setDraft({ ...draft, brand: e.target.value })}
           />
         </label>
         <div className="wishPair">
@@ -90,7 +112,7 @@ export function Wishlist({
         {error && <p role="alert">{error}</p>}
         <div className="flex">
           <button className="primary">
-            {editing ? "Save changes" : "Save link"}
+            {editing ? "Save changes" : draft.url ? "Save link" : "Save item"}
           </button>
           {editing && (
             <button type="button" onClick={reset}>
@@ -101,7 +123,7 @@ export function Wishlist({
       </form>
       <div className="row space">
         <h3 aria-live="polite">
-          {items.length} saved {items.length === 1 ? "link" : "links"}
+          {items.length} saved {items.length === 1 ? "item" : "items"}
         </h3>
         {items.length > 1 && (
           <button
@@ -115,12 +137,18 @@ export function Wishlist({
       </div>
       <div className="wishGrid">
         {(sorted ? comparePrices(items) : items).map((w) => (
-          <article key={w.url}>
-            <small>{new URL(w.url).hostname}</small>
+          <article key={wishKey(w)}>
+            <small>
+              {w.brand} {w.url && new URL(w.url).hostname}
+            </small>
             <h3>
-              <a href={w.url} target="_blank" rel="noreferrer">
-                {w.title || "Open product"} ↗
-              </a>
+              {w.url ? (
+                <a href={w.url} target="_blank" rel="noreferrer">
+                  {w.title || "Open product"} ↗
+                </a>
+              ) : (
+                w.title
+              )}
             </h3>
             <b>{w.price ? money(Number(w.price)) : "Price unknown"}</b>
             {w.size && " · Size " + w.size}
@@ -129,7 +157,7 @@ export function Wishlist({
               <button
                 className="pill"
                 onClick={() => {
-                  setEditing(w.url);
+                  setEditing(wishKey(w));
                   setDraft(w);
                   setError("");
                   field.current?.focus();
@@ -139,12 +167,12 @@ export function Wishlist({
               </button>
               <button
                 onClick={() => {
-                  update(items.filter((i) => i.url !== w.url));
-                  if (editing === w.url) reset();
+                  update(items.filter((i) => wishKey(i) !== wishKey(w)));
+                  if (editing === wishKey(w)) reset();
                   else setError("");
                 }}
               >
-                Remove link
+                {w.url ? "Remove link" : "Remove item"}
               </button>
             </div>
           </article>

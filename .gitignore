@@ -160,3 +160,4 @@ vite.config.ts.timestamp-*
 backend/retail/private/
 backend/retail/*.csv
 __pycache__/
+/frontend/public/ocr/

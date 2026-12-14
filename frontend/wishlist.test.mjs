@@ -35,3 +35,36 @@ test("manual prices sort numerically with blank prices last", () => {
     ["999.50", "1100", ""],
   );
 });
+import { suggest } from "./receipt.ts";
+test("read visible price choices and sizes without guessing availability", () => {
+  const result = suggest(
+    "NEWME\nGreen slip dress\nMRP ₹2,499\nRs. 999.50\nSelect Size XS S M L XL",
+  );
+  assert.deepEqual(result, {
+    uncertain: [],
+    title: "Green slip dress",
+    brand: "NEWME",
+    prices: ["2499", "999.50"],
+    sizes: ["XS", "S", "M", "L", "XL"],
+  });
+  assert.deepEqual(suggest("Size: SML").sizes, ["S", "M", "L"]);
+  assert.deepEqual(suggest("Order 1234\n40% off").prices, []);
+});
+test("two items without URLs survive reload and edit independently", () => {
+  const one = saveWish([], { ...blankWish, title: "A" }, "");
+  const two = restoreWishes(
+    JSON.parse(JSON.stringify(saveWish(one, { ...blankWish, title: "B" }, ""))),
+  );
+  assert.notEqual(two[0].id, two[1].id);
+  assert.deepEqual(
+    saveWish(two, { ...two[1], title: "C" }, two[1].id).map((w) => w.title),
+    ["B", "C"],
+  );
+  assert.throws(() => cleanWish(blankWish));
+});
+
+test("ambiguous currency needs confirmation", () => {
+  const result = suggest("¥1,299");
+  assert.deepEqual(result.prices, []);
+  assert.deepEqual(result.uncertain, ["1299"]);
+});

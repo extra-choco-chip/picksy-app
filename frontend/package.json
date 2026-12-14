@@ -8,18 +8,24 @@
     "dev": "vite",
     "check": "tsc --noEmit --allowImportingTsExtensions --resolveJsonModule --jsx react-jsx --moduleResolution bundler --module esnext --target es2022 --skipLibCheck main.tsx Cards.tsx",
     "build:api": "vite build --mode api",
-    "match": "node matching/review.mjs"
+    "match": "node matching/review.mjs",
+    "predev": "node prepare-ocr.mjs",
+    "prebuild": "node prepare-ocr.mjs",
+    "prebuild:api": "node prepare-ocr.mjs"
   },
   "keywords": [],
   "author": "",
   "type": "module",
   "dependencies": {
+    "@tesseract.js-data/eng": "^1.0.0",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "lucide-react": "^1.90.0",
     "prettier": "^3.10.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "tesseract.js": "^7.0.0",
+    "tesseract.js-core": "^7.0.0",
     "typescript": "^7.0.2",
     "vite": "^8.4.2"
   },
