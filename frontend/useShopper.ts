@@ -1,3 +1,4 @@
+import { restoreWishes, type Wish } from "./wishlist";
 import { Tracking, productNames } from "./Tracking";
 import { reconcile, emptyInbox } from "./monitoring";
 import { useContext, useEffect } from "react";
@@ -7,6 +8,7 @@ import { modes, initial, type Filters } from "./data";
 export const toggle = <T>(a: T[], x: T) =>
   a.includes(x) ? a.filter((y) => y !== x) : [x, ...a];
 const defaults = {
+  wishlist: [] as Wish[],
   name: "there",
   saved: [1, 7],
   queries: [] as string[],
@@ -31,9 +33,11 @@ export function useShopper() {
   const [temporary, setTemporary] = useState(false);
   const [shopper, setShopper] = useState<Shopper>(() => {
     try {
+      const saved = JSON.parse(localStorage.getItem("picksy") || "{}");
       return {
         ...defaults,
-        ...JSON.parse(localStorage.getItem("picksy") || "{}"),
+        ...saved,
+        wishlist: restoreWishes(saved?.wishlist),
       };
     } catch {
       return defaults;
