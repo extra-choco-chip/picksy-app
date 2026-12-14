@@ -5,6 +5,7 @@ export function Retail() {
   const [rows, setRows] = React.useState<Listing[]>([]);
   const [error, setError] = React.useState(false);
   const [query, setQuery] = React.useState("");
+  const [limit, setLimit] = React.useState(8);
   React.useEffect(() => {
     const controller = new AbortController();
     fetch("/retail.json", { cache: "no-store", signal: controller.signal })
@@ -44,10 +45,13 @@ export function Retail() {
             aria-label="Search retailer finds"
             placeholder="Search retailer finds by store or style"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              setLimit(8);
+            }}
           />
           <div className="retailList">
-            {results.map((x) => (
+            {results.slice(0, limit).map((x) => (
               <a
                 key={x.store + x.sku}
                 href={x.url}
@@ -73,6 +77,11 @@ export function Retail() {
               </a>
             ))}
           </div>
+          {results.length > limit && (
+            <button className="pill" onClick={() => setLimit((n) => n + 12)}>
+              Show more · {results.length - limit} left
+            </button>
+          )}
           {!results.length && (
             <p role="status">No retailer finds match. Try another keyword.</p>
           )}

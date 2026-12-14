@@ -26,10 +26,7 @@ Use **Retailer finds** on Home to search four [reviewed product links](docs/reta
 - Search by keywords, filter results and adjust ranking weights.
 - Explore price history, save searches and simulate price drops and restocks.
 
-The demo catalogue, offers, ratings and price histories are illustrative. Product images are AI-generated. [Image search](docs/devlogs/011-image-search.md) compares colour, layout and texture in your browser. Try the camera button with a centred garment photo and refine the results with Filters. Retailer links open homepages. Preferences and saved items live in browser storage. The optional [Go catalogue API](docs/catalogue-api.md) serves a sample snapshot. With PostgreSQL connected, [price monitoring](docs/price-monitoring.md) uses imported observations and checks for changes while Picksy is open.
-- [Preparing the MVP for review](docs/devlogs/012-release-review.md)
-- [The first real retailer listings](docs/devlogs/013-retailer-pilot.md)
-- [Release checklist and browser tests](docs/release-review.md)
+The demo catalogue, offers, ratings and price histories are illustrative. Product images are AI-generated. [Image search](docs/devlogs/011-image-search.md) compares colour, layout and texture in your browser. Try the camera button with a centred garment photo and refine the results with Filters. Demo links open retailer homepages. Preferences and saved items live in browser storage. The optional [Go catalogue API](docs/catalogue-api.md) serves a sample snapshot. With PostgreSQL connected, [price monitoring](docs/price-monitoring.md) uses imported observations and checks for changes while Picksy is open.
 
 ## Development
 
@@ -64,6 +61,8 @@ Start with [catalogue and ranking](frontend/data.ts), [shopping screens](fronten
 - [From sample tops to visual search](docs/devlogs/011-image-search.md)
 - [Preparing the MVP for review](docs/devlogs/012-release-review.md)
 - [The first real retailer listings](docs/devlogs/013-retailer-pilot.md)
+- [Testing 500 products before the first merchant export](docs/devlogs/014-merchant-import.md)
+- [Merchant pilot and sample request](docs/merchant-import.md)
 - [Release checklist and browser tests](docs/release-review.md)
 - [Roadmap](docs/roadmap.md)
 - [Release history](CHANGELOG.md)

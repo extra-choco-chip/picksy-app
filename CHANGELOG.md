@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Convert merchant Shopify CSV exports to dated INR listings and show large retailer result sets in smaller batches.
 - Add searchable H&M India and AJIO product links with historical prices and a separate PostgreSQL import.
 - Return from products with browser Back, dismiss dialogs with Escape and keep shopping when browser storage fails.
 - Compare a local photo with catalogue images and filter the visually closest styles by size, store and budget.
