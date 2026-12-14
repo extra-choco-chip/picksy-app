@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Search 28 additional product links by store and style, even when historical prices are unavailable.
 - Convert merchant Shopify CSV exports to dated INR listings and show large retailer result sets in smaller batches.
 - Add searchable H&M India and AJIO product links with historical prices and a separate PostgreSQL import.
 - Return from products with browser Back, dismiss dialogs with Escape and keep shopping when browser storage fails.

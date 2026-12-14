@@ -46,3 +46,24 @@ test("an unregistered merchant cannot inject a product link", () => {
     ]),
   );
 });
+import { discovery, validPick, findRetail } from "./discovery.ts";
+test("public product links are distinct and carry no price or stock claims", () => {
+  assert.equal(discovery.length, 28);
+  assert.equal(new Set(discovery.map((x) => x.url)).size, 28);
+  assert.ok(discovery.every((x) => !("price" in x) && !("sizes" in x)));
+  assert.equal(findRetail(seed, "", "").length, 32);
+  assert.equal(
+    validPick({
+      ...discovery[0],
+      url: "https://jaipurcloth.com.example/product/dress/",
+    }),
+    false,
+  );
+});
+test("search covers all pages and works independently of historical data", () => {
+  assert.equal(findRetail([], "blush lace dresses", "House of S").length, 1);
+  assert.equal(findRetail([], "kurta", "House of S").length, 0);
+  assert.equal(findRetail([], "navy", "Jaipur Cloth").length, 2);
+  assert.equal(findRetail([], "kurtas", "Barara Ethnic").length, 6);
+  assert.equal(findRetail(seed, "443082858_black", "").length, 1);
+});
