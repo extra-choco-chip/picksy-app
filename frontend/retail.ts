@@ -1,3 +1,4 @@
+import merchants from "./merchants.json" with { type: "json" };
 export type Listing = {
   store: string;
   sku: string;
@@ -15,16 +16,25 @@ export function parseRetail(input: unknown): Listing[] {
   return input.map((row) => {
     const { store, sku, name, price, url, reviewed, source, sizes } = row;
     const key = store + "/" + sku;
+    const host = Object.hasOwn(merchants, store)
+      ? (merchants as Record<string, string>)[store]
+      : undefined;
+    const merchantURL =
+      source === "feed" &&
+      !!host &&
+      /^[a-z0-9-]+$/.test(sku) &&
+      url === "https://" + host + "/products/" + sku;
     const validURL =
-      typeof url === "string" &&
-      (store === "H&M India"
-        ? /^\d{10}$/.test(sku) &&
-          url === "https://www2.hm.com/en_in/productpage." + sku + ".html"
-        : store === "AJIO" &&
-          /^https:\/\/www\.ajio\.com\/[a-z0-9-]+\/p\/\d+_[a-z0-9]+$/.test(
-            url,
-          ) &&
-          url.split("/").at(-1) === sku);
+      merchantURL ||
+      (typeof url === "string" &&
+        (store === "H&M India"
+          ? /^\d{10}$/.test(sku) &&
+            url === "https://www2.hm.com/en_in/productpage." + sku + ".html"
+          : store === "AJIO" &&
+            /^https:\/\/www\.ajio\.com\/[a-z0-9-]+\/p\/\d+_[a-z0-9]+$/.test(
+              url,
+            ) &&
+            url.split("/").at(-1) === sku));
     if (
       !validURL ||
       typeof sku !== "string" ||

@@ -33,3 +33,16 @@ test("explicit feed distinguishes unknown stock and sold out", () => {
     assert.equal(item.extra, undefined);
   }
 });
+test("an unregistered merchant cannot inject a product link", () => {
+  assert.throws(() =>
+    parseRetail([
+      {
+        ...row,
+        store: "Unknown",
+        source: "feed",
+        sku: "top",
+        url: "https://shop.example/products/top",
+      },
+    ]),
+  );
+});
