@@ -644,3 +644,6 @@ body:has(.filterSheet[open]) {
 .retailList small {
   color: var(--wine);
 }
+.retail .flex {
+  flex-wrap: wrap;
+}

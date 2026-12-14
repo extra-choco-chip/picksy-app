@@ -20,7 +20,7 @@ Open the local URL Vite prints. Search for **burgundy fitted top under ₹1,200*
 
 ## What works in the prototype
 
-Use **Retailer finds** on Home to search four [reviewed product links](docs/retailer-pilot.md) from H&M India and AJIO. Prices are historical. The rest of the shopping flow uses sample data.
+Use **Retailer finds** on Home to search [28 brand links](docs/devlogs/015-open-discovery.md) and [four historical listings](docs/retailer-pilot.md). Try “navy” under Jaipur Cloth or “lace dresses” under House of S. Check price and size on the store page. The main search and alerts still use sample data.
 
 - Browse 16 sample garments across 11 retailers and compare offers by size, price, delivery and returns.
 - Search by keywords, filter results and adjust ranking weights.
@@ -62,6 +62,7 @@ Start with [catalogue and ranking](frontend/data.ts), [shopping screens](fronten
 - [Preparing the MVP for review](docs/devlogs/012-release-review.md)
 - [The first real retailer listings](docs/devlogs/013-retailer-pilot.md)
 - [Testing 500 products before the first merchant export](docs/devlogs/014-merchant-import.md)
+- [Finding Indian brands without a merchant account](docs/devlogs/015-open-discovery.md)
 - [Merchant pilot and sample request](docs/merchant-import.md)
 - [Release checklist and browser tests](docs/release-review.md)
 - [Roadmap](docs/roadmap.md)
